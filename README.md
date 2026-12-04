@@ -70,3 +70,16 @@ Additional commands: `nws`, `blend`, `monitor`, `baseline`, `scorecard`, `dashbo
 | `dashboard/` | Modular `russian_river_flood_early_warning_dashboard.html` (`98 KB`), `manifest.json`, `sw.js`, `icons/`, and `static/` (`css/`, `js/`) |
 | `tools/` | `live_shadow_runner.py`, `register_shadow_task.ps1`, `benchmark_api.py`, `download_cnrfc_qpf.py`, `cleanup_repo.ps1` |
 | `tests/` | **96 passing pytest cases** across **19 test modules** |
+
+## License
+
+Copyright © 2026 [Your Full Legal Name].
+
+All Rights Reserved.
+
+This repository is publicly available for viewing and
+academic or portfolio evaluation. Reuse, modification,
+redistribution, and commercial use require prior written
+permission from the copyright holder.
+
+See the [LICENSE](LICENSE) file for details.

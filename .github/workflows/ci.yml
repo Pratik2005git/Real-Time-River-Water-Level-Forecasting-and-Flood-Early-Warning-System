@@ -1,0 +1,24 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: true }          # data/raw and models/ are large: keep them in Git LFS or restore them from a cache/artifact
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python run_pipeline.py verify          # raw data hashes
+      - run: python -m pytest -q tests              # unit + API tests
+      - run: python run_pipeline.py check           # regression gate against config/baseline_scorecard.json
+  full-retrain:                                     # manual: retrain everything and compare with the baseline
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python run_pipeline.py check --full

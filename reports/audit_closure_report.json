@@ -1,0 +1,492 @@
+{
+  "passed": 15,
+  "failed": 0,
+  "total": 15,
+  "checks": [
+    {
+      "id": "RUN_TEST",
+      "check": "-m pytest -v",
+      "status": "PASS",
+      "detail": "tests/test_upgrades.py::test_hetero_stack_is_deterministic_and_convex PASSED [100%] |  | ============================= 77 passed in 40.64s ============================="
+    },
+    {
+      "id": "RUN_VER",
+      "check": "run_pipeline.py verify",
+      "status": "PASS",
+      "detail": "  VERIFIED      usgs_russian_river_station_metadata.rdb |   VERIFIED      iem_asos_sts_uki_hourly_precip_met_2015_2026.csv | 9/9 files verified"
+    },
+    {
+      "id": "RUN_TRN",
+      "check": "run_pipeline.py train",
+      "status": "PASS",
+      "detail": "  WY2025 h=12: n=8759 flood_h=107 rmse_all P/H/Y 1.139/0.401/0.395 |   WY2026 h=12: n=8760 flood_h=35 rmse_all P/H/Y 0.802/0.303/0.300 |   WY2027 h=12: n=900 flood_h=0 rmse_all P/H/Y 0.023/0.032/0.032"
+    },
+    {
+      "id": "RUN_BLD",
+      "check": "-m src.early_warning.nws_blend",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "RUN_RES",
+      "check": "-m src.models.reservoir_experiment",
+      "status": "PASS",
+      "detail": "  +24h [QPF] | all: 0.694 -> 0.690 (-0.6%) | >=29ft: 2.607 -> 2.630 (+0.9%, p=0.8915) | recession(n=897): 1.115 -> 1.119 (+0.4%, p=0.9168) |  | wrote C:\\Users\\Kajal\\Downloads\\files\\HydroAudit_Hybrid_Flood_Platform\\reports\\reservoir_release_experiment.json (22.0s)"
+    },
+    {
+      "id": "RUN_AUD",
+      "check": "run_pipeline.py audit",
+      "status": "PASS",
+      "detail": "  GATE 10 [PASS] Operational safety (API tests incl. abstention): 9/9 API tests passed; full suite 77/77 |   GATE 11 [PASS] Reproducibility: two independent refits differ by 0.0e+00 ft; saved predictions reproduced within 5.0e-05 ft |   GATE 12 [WARN] Strength of evidence / disclosure: test flood evidence = 142 hours in 3 episodes; rolling-origin (WY2021+) pools 374 flood hours; hybrid vs HistGBDT difference at +6h is small (0.127 vs 0.144 ft overall)"
+    },
+    {
+      "id": "M4",
+      "check": "requirements.txt includes torch & shap",
+      "status": "PASS",
+      "detail": "torch=True, shap=True"
+    },
+    {
+      "id": "STK1",
+      "check": "HeteroStackRegressor respects uniform w15/w29",
+      "status": "PASS",
+      "detail": "params=['y_true', 'preds', 'stage_true', 'w15', 'w29'], uniform_eq=True"
+    },
+    {
+      "id": "CONF1",
+      "check": "conformal.py fixes + OnlineACIState (H4)",
+      "status": "PASS",
+      "detail": "dedup=True, hi_nan=True, alpha_guard=True, OnlineACIState=True"
+    },
+    {
+      "id": "CONF2",
+      "check": "Calibrated conformal_fallback_h*.json artifacts exist",
+      "status": "PASS",
+      "detail": "5/5 fallback conformal JSONs found (re-run `train` if 0/5)"
+    },
+    {
+      "id": "API1",
+      "check": "API hardening (alpha, skip-log gate, span guard)",
+      "status": "PASS",
+      "detail": "alpha_422=True, skip_log_gated=True, span_guard=True"
+    },
+    {
+      "id": "H3",
+      "check": "nws_blend.py defaults to causal train rating curve",
+      "status": "PASS",
+      "detail": "code_default='train', report_json_period=None"
+    },
+    {
+      "id": "N3",
+      "check": "reservoir_experiment.py excludes offline gauges (<50% test cov)",
+      "status": "PASS",
+      "detail": "active_keys_and_nan_safe=True"
+    },
+    {
+      "id": "G8",
+      "check": "Gate 8 evaluates all 5 horizons including +24h",
+      "status": "PASS",
+      "detail": "all_horizons_checked=True"
+    },
+    {
+      "id": "LSR1",
+      "check": "live_shadow_runner.py strict tz_cd & NaN on rain failure",
+      "status": "PASS",
+      "detail": "strict_tz=True, nan_on_rain_fail=True"
+    }
+  ],
+  "snapshots": {
+    "scorecard.json": {
+      "point_forecast_score": 79.47958660736866,
+      "interval_calibration_score": 75.61741662313072,
+      "audit_gate_score": 95.83333333333334,
+      "overall_score": 81.35332311862767,
+      "formula": "0.70*point + 0.15*calibration + 0.15*gates",
+      "model_config": "learning_rate=0.0286",
+      "model_version": "006a7cad6adcc951",
+      "point_components_by_horizon": {
+        "h_6h": {
+          "skill_flood": 0.8565698346984426,
+          "skill_high": 0.813038020525857,
+          "skill_all": 0.7428150755784151,
+          "detect_csi32": 0.96,
+          "peak": 0.9407599999999997
+        },
+        "h_12h": {
+          "skill_flood": 0.8203597956081291,
+          "skill_high": 0.7177969538035669,
+          "skill_all": 0.6423778230313609,
+          "detect_csi32": 0.9607843137254902,
+          "peak": 0.9656666666666661
+        },
+        "h_24h": {
+          "skill_flood": 0.7126187181227389,
+          "skill_high": 0.6870807869085682,
+          "skill_all": 0.6072072356980407,
+          "detect_csi32": 0.7075471698113207,
+          "peak": 0.7607533333333328
+        }
+      },
+      "persistence_point_score_reference": 13.348491426773633,
+      "test_period_only": true,
+      "interpretation": "score is a relative yardstick for comparing versions; skill components are zero for persistence by construction"
+    },
+    "gate_report.json": {
+      "generated_at_utc": "2026-11-30T04:26:49+00:00",
+      "counts": {
+        "PASS": 11,
+        "WARN": 1,
+        "FAIL": 0
+      },
+      "gates": [
+        {
+          "gate": 1,
+          "name": "Dataset authenticity (SHA-256 vs manifest)",
+          "status": "PASS",
+          "evidence": "9/9 files match manifest hashes; timestamps monotonic"
+        },
+        {
+          "gate": 2,
+          "name": "Dataset suitability",
+          "status": "PASS",
+          "evidence": "record 8.8 y; stage missing %: gue 0.14, hea 0.43, hop 0.42, cal 0.26; 10 flood episodes >=29 ft"
+        },
+        {
+          "gate": 3,
+          "name": "Hydrological validity (routing + rating)",
+          "status": "PASS",
+          "evidence": "physical model beats persistence at +3/+6/+12h overall: True; stable non-negative Muskingum coefficients, monotonic rating, volume conserved: True"
+        },
+        {
+          "gate": 4,
+          "name": "Data engineering / quarantine",
+          "status": "PASS",
+          "evidence": "Dry Creek stage ends 2022-10-01 and Dry Creek / Laguna are not model inputs; gaps handled by forward-fill <= 6 h (causal); targets never filled"
+        },
+        {
+          "gate": 5,
+          "name": "Leakage prevention",
+          "status": "PASS",
+          "evidence": "max feature change under future-data perturbation = 0.00e+00; purged splits OK; calibration disjoint from test"
+        },
+        {
+          "gate": 6,
+          "name": "Model validity vs persistence",
+          "status": "PASS",
+          "evidence": "hybrid RMSE < persistence at +3..+24h overall and >=29 ft: True; Diebold-Mariano (HAC) p<0.05 in >=15 ft regime at +3/+6/+12/+24h: [True, True, True, True]"
+        },
+        {
+          "gate": 7,
+          "name": "Flood-episode evaluation (out-of-sample)",
+          "status": "PASS",
+          "evidence": "3 test episodes >=29 ft; hybrid beats persistence (+6h window RMSE) in 3/3"
+        },
+        {
+          "gate": 8,
+          "name": "Uncertainty calibration (90% conformal / ACI)",
+          "status": "PASS",
+          "evidence": "overall coverage +1h 0.898, +3h 0.895, +6h 0.889, +12h 0.876, +24h 0.875; flood-regime (>=29 ft) coverage +1h 0.915, +3h 0.930, +6h 0.944, +12h 0.901, +24h 0.859"
+        },
+        {
+          "gate": 9,
+          "name": "Calculation audit (independent re-implementation)",
+          "status": "PASS",
+          "evidence": "9/9 checks passed"
+        },
+        {
+          "gate": 10,
+          "name": "Operational safety (API tests incl. abstention)",
+          "status": "PASS",
+          "evidence": "9/9 API tests passed; full suite 77/77"
+        },
+        {
+          "gate": 11,
+          "name": "Reproducibility",
+          "status": "PASS",
+          "evidence": "two independent refits differ by 0.0e+00 ft; saved predictions reproduced within 5.0e-05 ft"
+        },
+        {
+          "gate": 12,
+          "name": "Strength of evidence / disclosure",
+          "status": "WARN",
+          "evidence": "test flood evidence = 142 hours in 3 episodes; rolling-origin (WY2021+) pools 374 flood hours; hybrid vs HistGBDT difference at +6h is small (0.127 vs 0.144 ft overall)"
+        }
+      ]
+    },
+    "nws_blend_evaluation.json": {
+      "method": "causal_expanding_convex_blend",
+      "min_warmup_cycles": 30,
+      "by_horizon": {
+        "h_1h": {
+          "n_eval": 985,
+          "mean_weight_hybrid": 0.9834435960473887,
+          "final_weight_hybrid": 0.9848510825557747,
+          "all": {
+            "n": 985,
+            "rmse_hybrid": 0.025921090720925324,
+            "rmse_nws": 0.24753000421969085,
+            "rmse_blend": 0.025821161872113144,
+            "rmse_persistence": 0.12406809985252151,
+            "dm_blend_vs_hybrid_p": 0.6827527029306459,
+            "dm_blend_vs_nws_p": 6.830814322119516e-20
+          },
+          "obs_ge15": {
+            "n": 113,
+            "rmse_hybrid": 0.05946014058664938,
+            "rmse_nws": 0.30118368349367475,
+            "rmse_blend": 0.05812791631502733,
+            "rmse_persistence": 0.3163396852438486,
+            "dm_blend_vs_hybrid_p": 0.07150661589000187,
+            "dm_blend_vs_nws_p": 1.5201662269169166e-12
+          },
+          "obs_ge29": {
+            "n": 16,
+            "rmse_hybrid": 0.06271882691823924,
+            "rmse_nws": 0.30385488669852095,
+            "rmse_blend": 0.06099724076013637,
+            "rmse_persistence": 0.4066555667884065
+          }
+        },
+        "h_3h": {
+          "n_eval": 985,
+          "mean_weight_hybrid": 0.8709929569865424,
+          "final_weight_hybrid": 0.8963339333623359,
+          "all": {
+            "n": 985,
+            "rmse_hybrid": 0.08682636538453237,
+            "rmse_nws": 0.25247010673605447,
+            "rmse_blend": 0.08978822031473453,
+            "rmse_persistence": 0.36864741109301685,
+            "dm_blend_vs_hybrid_p": 0.4790576234674338,
+            "dm_blend_vs_nws_p": 8.473113173725367e-16
+          },
+          "obs_ge15": {
+            "n": 115,
+            "rmse_hybrid": 0.16271981574099262,
+            "rmse_nws": 0.3194727411516078,
+            "rmse_blend": 0.1513017547442377,
+            "rmse_persistence": 0.9492903527967846,
+            "dm_blend_vs_hybrid_p": 0.28780870399980957,
+            "dm_blend_vs_nws_p": 2.740567314168429e-12
+          },
+          "obs_ge29": {
+            "n": 15,
+            "rmse_hybrid": 0.19587280396556705,
+            "rmse_nws": 0.3208719695114493,
+            "rmse_blend": 0.1618724108290205,
+            "rmse_persistence": 1.202014974948315
+          }
+        },
+        "h_6h": {
+          "n_eval": 985,
+          "mean_weight_hybrid": 0.7445180848321898,
+          "final_weight_hybrid": 0.7481296241097481,
+          "all": {
+            "n": 985,
+            "rmse_hybrid": 0.17777678475540482,
+            "rmse_nws": 0.29204941630033293,
+            "rmse_blend": 0.16758219452009163,
+            "rmse_persistence": 0.7150891464073865,
+            "dm_blend_vs_hybrid_p": 0.12598350725634433,
+            "dm_blend_vs_nws_p": 1.3049320064820106e-09
+          },
+          "obs_ge15": {
+            "n": 117,
+            "rmse_hybrid": 0.38936587280600604,
+            "rmse_nws": 0.4651367299874516,
+            "rmse_blend": 0.320716431806402,
+            "rmse_persistence": 1.870146938785713,
+            "dm_blend_vs_hybrid_p": 0.003228613159007718,
+            "dm_blend_vs_nws_p": 0.002927743983054013
+          },
+          "obs_ge29": {
+            "n": 16,
+            "rmse_hybrid": 0.4589002764762736,
+            "rmse_nws": 0.4937785034199617,
+            "rmse_blend": 0.41015615997813754,
+            "rmse_persistence": 2.3910771631212575
+          }
+        },
+        "h_12h": {
+          "n_eval": 984,
+          "mean_weight_hybrid": 0.4661976808311544,
+          "final_weight_hybrid": 0.45437160801145404,
+          "all": {
+            "n": 984,
+            "rmse_hybrid": 0.4672577874241761,
+            "rmse_nws": 0.43773167816407765,
+            "rmse_blend": 0.3820224396173957,
+            "rmse_persistence": 1.3761109702487748,
+            "dm_blend_vs_hybrid_p": 0.005058757322444126,
+            "dm_blend_vs_nws_p": 0.02518457522250921
+          },
+          "obs_ge15": {
+            "n": 118,
+            "rmse_hybrid": 1.128676555055612,
+            "rmse_nws": 0.8080970558648171,
+            "rmse_blend": 0.815023471718953,
+            "rmse_persistence": 3.7012750894976167,
+            "dm_blend_vs_hybrid_p": 0.0006168648675783176,
+            "dm_blend_vs_nws_p": 0.9314972603542518
+          },
+          "obs_ge29": {
+            "n": 17,
+            "rmse_hybrid": 0.9950901250936135,
+            "rmse_nws": 0.9994559334124906,
+            "rmse_blend": 0.6659358065753503,
+            "rmse_persistence": 4.950353522729463
+          }
+        },
+        "h_24h": {
+          "n_eval": 983,
+          "mean_weight_hybrid": 0.2734366362734049,
+          "final_weight_hybrid": 0.25435719524940303,
+          "all": {
+            "n": 983,
+            "rmse_hybrid": 0.960916452157236,
+            "rmse_nws": 0.6741816916081919,
+            "rmse_blend": 0.6586220651656121,
+            "rmse_persistence": 2.486241039523805,
+            "dm_blend_vs_hybrid_p": 0.0006065262187026782,
+            "dm_blend_vs_nws_p": 0.637394511325193
+          },
+          "obs_ge15": {
+            "n": 119,
+            "rmse_hybrid": 2.182731257781745,
+            "rmse_nws": 1.5733299881653184,
+            "rmse_blend": 1.4492113231623698,
+            "rmse_persistence": 6.780015430933581,
+            "dm_blend_vs_hybrid_p": 0.0033824462576393876,
+            "dm_blend_vs_nws_p": 0.08726876859197387
+          },
+          "obs_ge29": {
+            "n": 21,
+            "rmse_hybrid": 2.5921581524171806,
+            "rmse_nws": 1.9641145841726064,
+            "rmse_blend": 2.0022954686000975,
+            "rmse_persistence": 9.544883695567211,
+            "dm_blend_vs_hybrid_p": 0.3195894728249313,
+            "dm_blend_vs_nws_p": 0.8153946219640662
+          }
+        }
+      }
+    },
+    "reservoir_release_experiment.json": {
+      "gauges": {
+        "lake_mendocino_proxy": "hop_q(11462500) - ukia_q(11461000)",
+        "lake_sonoma_dry_creek": "USGS 11465350 (DRIC1)"
+      },
+      "valid_coverage_pct": {
+        "sono_q": 100.0
+      },
+      "causality_max_abs_diff": 0.0,
+      "model_config": "learning_rate=0.0286",
+      "horizons": {
+        "h_6h": {
+          "baseline_uses_qpf": false,
+          "all": {
+            "n": 18425,
+            "rmse_prod": 0.1401,
+            "rmse_with_reservoirs": 0.1342,
+            "change_pct": -4.21,
+            "dm_stat": -1.901,
+            "dm_p_value": 0.0573
+          },
+          "obs_ge15": {
+            "n": 1329,
+            "rmse_prod": 0.3612,
+            "rmse_with_reservoirs": 0.3453,
+            "change_pct": -4.39,
+            "dm_stat": -1.304,
+            "dm_p_value": 0.1923
+          },
+          "obs_ge29": {
+            "n": 142,
+            "rmse_prod": 0.3196,
+            "rmse_with_reservoirs": 0.3828,
+            "change_pct": 19.79,
+            "dm_stat": 2.318,
+            "dm_p_value": 0.0219
+          },
+          "post_storm_recession": {
+            "n": 1003,
+            "rmse_prod": 0.2064,
+            "rmse_with_reservoirs": 0.1928,
+            "change_pct": -6.57,
+            "dm_stat": -1.766,
+            "dm_p_value": 0.0776
+          }
+        },
+        "h_12h": {
+          "baseline_uses_qpf": false,
+          "all": {
+            "n": 18419,
+            "rmse_prod": 0.3642,
+            "rmse_with_reservoirs": 0.3452,
+            "change_pct": -5.21,
+            "dm_stat": -2.635,
+            "dm_p_value": 0.0084
+          },
+          "obs_ge15": {
+            "n": 1329,
+            "rmse_prod": 0.9783,
+            "rmse_with_reservoirs": 0.9262,
+            "change_pct": -5.32,
+            "dm_stat": -1.642,
+            "dm_p_value": 0.1007
+          },
+          "obs_ge29": {
+            "n": 142,
+            "rmse_prod": 0.8513,
+            "rmse_with_reservoirs": 0.8742,
+            "change_pct": 2.68,
+            "dm_stat": 0.274,
+            "dm_p_value": 0.7843
+          },
+          "post_storm_recession": {
+            "n": 975,
+            "rmse_prod": 0.5917,
+            "rmse_with_reservoirs": 0.5635,
+            "change_pct": -4.76,
+            "dm_stat": -1.375,
+            "dm_p_value": 0.1695
+          }
+        },
+        "h_24h": {
+          "baseline_uses_qpf": true,
+          "all": {
+            "n": 18407,
+            "rmse_prod": 0.6939,
+            "rmse_with_reservoirs": 0.69,
+            "change_pct": -0.56,
+            "dm_stat": -0.302,
+            "dm_p_value": 0.7629
+          },
+          "obs_ge15": {
+            "n": 1329,
+            "rmse_prod": 1.9066,
+            "rmse_with_reservoirs": 1.9123,
+            "change_pct": 0.3,
+            "dm_stat": 0.102,
+            "dm_p_value": 0.9187
+          },
+          "obs_ge29": {
+            "n": 142,
+            "rmse_prod": 2.6067,
+            "rmse_with_reservoirs": 2.6299,
+            "change_pct": 0.89,
+            "dm_stat": 0.137,
+            "dm_p_value": 0.8915
+          },
+          "post_storm_recession": {
+            "n": 897,
+            "rmse_prod": 1.1151,
+            "rmse_with_reservoirs": 1.1194,
+            "change_pct": 0.39,
+            "dm_stat": 0.105,
+            "dm_p_value": 0.9168
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "lever1_cqr_calibration": {
+    "v7_q05_95_g010": {
+      "gate8_pass": true,
+      "cal_score": 65.62,
+      "overall": {
+        "1": 0.9003,
+        "3": 0.899,
+        "6": 0.897,
+        "12": 0.8923
+      },
+      "flood": {
+        "1": 0.9437,
+        "3": 0.993,
+        "6": 0.9859,
+        "12": 0.9437
+      }
+    },
+    "q10_90_g010": {
+      "gate8_pass": true,
+      "cal_score": 70.3,
+      "overall": {
+        "1": 0.9003,
+        "3": 0.898,
+        "6": 0.896,
+        "12": 0.8904
+      },
+      "flood": {
+        "1": 0.9648,
+        "3": 0.9789,
+        "6": 0.9859,
+        "12": 0.8873
+      }
+    },
+    "q10_90_g020": {
+      "gate8_pass": true,
+      "cal_score": 69.3,
+      "overall": {
+        "1": 0.8993,
+        "3": 0.8945,
+        "6": 0.8887,
+        "12": 0.8776
+      },
+      "flood": {
+        "1": 0.9437,
+        "3": 0.9648,
+        "6": 0.9507,
+        "12": 0.8662
+      }
+    },
+    "q05_95_g025": {
+      "gate8_pass": true,
+      "cal_score": 75.75,
+      "overall": {
+        "1": 0.8986,
+        "3": 0.8946,
+        "6": 0.8889,
+        "12": 0.8767
+      },
+      "flood": {
+        "1": 0.9155,
+        "3": 0.9296,
+        "6": 0.9437,
+        "12": 0.9014
+      }
+    }
+  },
+  "lever2_nonlinear_treestack": {
+    "h_12h": {
+      "members": [
+        "HistGBDT",
+        "ExtraTrees",
+        "XGBoost"
+      ],
+      "oof_weights": {
+        "HistGBDT": 0.0,
+        "ExtraTrees": 0.841,
+        "XGBoost": 0.159
+      },
+      "candidates": {
+        "TreeStack_OOF": {
+          "all": {
+            "rmse_v7": 0.3642,
+            "rmse_cand": 0.3352,
+            "change_pct": -7.96,
+            "dm_p": 0.0106
+          },
+          "obs_ge15": {
+            "rmse_v7": 0.9783,
+            "rmse_cand": 0.8976,
+            "change_pct": -8.25,
+            "dm_p": 0.1112
+          },
+          "obs_ge29": {
+            "rmse_v7": 0.8513,
+            "rmse_cand": 0.9723,
+            "change_pct": 14.21,
+            "dm_p": 0.5329
+          },
+          "aci_sym_cov": {
+            "all": 0.8888,
+            "ge29": 0.9225
+          }
+        },
+        "TreeStack_Fixed": {
+          "all": {
+            "rmse_v7": 0.3642,
+            "rmse_cand": 0.3435,
+            "change_pct": -5.68,
+            "dm_p": 0.0003
+          },
+          "obs_ge15": {
+            "rmse_v7": 0.9783,
+            "rmse_cand": 0.9111,
+            "change_pct": -6.86,
+            "dm_p": 0.0098
+          },
+          "obs_ge29": {
+            "rmse_v7": 0.8513,
+            "rmse_cand": 0.8135,
+            "change_pct": -4.44,
+            "dm_p": 0.6332
+          },
+          "aci_sym_cov": {
+            "all": 0.8903,
+            "ge29": 0.993
+          }
+        }
+      }
+    },
+    "h_24h": {
+      "members": [
+        "HistGBDT",
+        "ExtraTrees",
+        "XGBoost"
+      ],
+      "oof_weights": {
+        "HistGBDT": 0.0,
+        "ExtraTrees": 1.0,
+        "XGBoost": 0.0
+      },
+      "candidates": {
+        "TreeStack_OOF": {
+          "all": {
+            "rmse_v7": 0.6939,
+            "rmse_cand": 0.6986,
+            "change_pct": 0.67,
+            "dm_p": 0.8604
+          },
+          "obs_ge15": {
+            "rmse_v7": 1.9066,
+            "rmse_cand": 2.1177,
+            "change_pct": 11.07,
+            "dm_p": 0.0236
+          },
+          "obs_ge29": {
+            "rmse_v7": 2.6067,
+            "rmse_cand": 2.6521,
+            "change_pct": 1.74,
+            "dm_p": 0.7861
+          },
+          "aci_sym_cov": {
+            "all": 0.8689,
+            "ge29": 0.5986
+          }
+        },
+        "TreeStack_Fixed": {
+          "all": {
+            "rmse_v7": 0.6939,
+            "rmse_cand": 0.6761,
+            "change_pct": -2.57,
+            "dm_p": 0.0389
+          },
+          "obs_ge15": {
+            "rmse_v7": 1.9066,
+            "rmse_cand": 1.9101,
+            "change_pct": 0.18,
+            "dm_p": 0.8875
+          },
+          "obs_ge29": {
+            "rmse_v7": 2.6067,
+            "rmse_cand": 2.5183,
+            "change_pct": -3.39,
+            "dm_p": 0.0624
+          },
+          "aci_sym_cov": {
+            "all": 0.8723,
+            "ge29": 0.6127
+          }
+        }
+      }
+    }
+  }
+}

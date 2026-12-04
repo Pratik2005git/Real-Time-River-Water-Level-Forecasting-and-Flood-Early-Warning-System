@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; }
+    .font-mono-num { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 180ms ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .nav-btn.active { background: #0f172a; color: #ffffff; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16); }
+    .nav-btn:not(.active) { color: #475569; }
+    .nav-btn:not(.active):hover { background: #e2e8f0; color: #0f172a; }
+    .pill-btn.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+    .pill-btn:not(.active) { background: #ffffff; color: #475569; border-color: #cbd5e1; }
+    .pill-btn:not(.active):hover { background: #f1f5f9; color: #0f172a; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+    input[type="range"] { accent-color: #0284c7; }
+    .leaflet-container { font-family: 'Inter', sans-serif; z-index: 1; }
+  
+    /* Command-Center Dark / Light Theme System */
+    body.theme-dark { background: #09111f !important; color: #e2e8f0 !important; }
+    body.theme-dark header { background: rgba(11, 20, 36, 0.94) !important; border-color: #1e2d45 !important; }
+    body.theme-dark .card { background: #101b2e !important; border-color: #1e2d45 !important; box-shadow: 0 4px 18px rgba(0,0,0,0.28) !important; }
+    body.theme-dark .bg-white, body.theme-dark .bg-white\/95 { background-color: #132138 !important; }
+    body.theme-dark .bg-slate-50, body.theme-dark .bg-slate-100 { background-color: #0d1729 !important; }
+    body.theme-dark .bg-sky-50\/80, body.theme-dark .bg-sky-50, body.theme-dark .bg-sky-50\/50, body.theme-dark .bg-sky-50\/60 { background-color: rgba(14, 165, 233, 0.10) !important; }
+    body.theme-dark .bg-emerald-50, body.theme-dark .bg-emerald-50\/70 { background-color: rgba(16, 185, 129, 0.12) !important; }
+    body.theme-dark .bg-amber-50, body.theme-dark .bg-amber-50\/50 { background-color: rgba(245, 158, 11, 0.12) !important; }
+    body.theme-dark .bg-rose-50, body.theme-dark .bg-rose-50\/60 { background-color: rgba(244, 63, 94, 0.12) !important; }
+    body.theme-dark .bg-indigo-50 { background-color: rgba(99, 102, 241, 0.14) !important; }
+    body.theme-dark .from-emerald-50\/70 { --tw-gradient-from: rgba(16, 185, 129, 0.12) !important; --tw-gradient-via: #101b2e !important; --tw-gradient-to: rgba(14, 165, 233, 0.10) !important; }
+    body.theme-dark .border-slate-200, body.theme-dark .border-slate-300, body.theme-dark .border-slate-100 { border-color: #1e2d45 !important; }
+    body.theme-dark .border-sky-200 { border-color: rgba(56, 189, 248, 0.30) !important; }
+    body.theme-dark .border-emerald-200 { border-color: rgba(52, 211, 153, 0.30) !important; }
+    body.theme-dark .border-amber-200 { border-color: rgba(251, 191, 36, 0.30) !important; }
+    body.theme-dark .border-rose-200 { border-color: rgba(251, 113, 133, 0.32) !important; }
+    body.theme-dark .text-slate-900, body.theme-dark .text-slate-800 { color: #f1f5f9 !important; }
+    body.theme-dark .text-slate-700 { color: #cbd5e1 !important; }
+    body.theme-dark .text-slate-600, body.theme-dark .text-slate-500 { color: #94a3b8 !important; }
+    body.theme-dark .text-sky-950, body.theme-dark .text-sky-800, body.theme-dark .text-sky-700 { color: #38bdf8 !important; }
+    body.theme-dark .text-emerald-800, body.theme-dark .text-emerald-700 { color: #34d399 !important; }
+    body.theme-dark .text-amber-800, body.theme-dark .text-amber-700 { color: #fbbf24 !important; }
+    body.theme-dark .text-rose-950, body.theme-dark .text-rose-800, body.theme-dark .text-rose-700 { color: #fb7185 !important; }
+    body.theme-dark .text-indigo-700 { color: #818cf8 !important; }
+    body.theme-dark .text-teal-700 { color: #2dd4bf !important; }
+    body.theme-dark .nav-btn.active { background: #0284c7 !important; color: #ffffff !important; box-shadow: 0 0 0 1px rgba(56,189,248,0.4) !important; }
+    body.theme-dark .nav-btn:not(.active) { color: #94a3b8 !important; }
+    body.theme-dark .nav-btn:not(.active):hover { background: #17253d !important; color: #f8fafc !important; }
+    body.theme-dark .pill-btn:not(.active) { background: #0d1729 !important; color: #cbd5e1 !important; border-color: #243652 !important; }
+    body.theme-dark .pill-btn:not(.active):hover { background: #17253d !important; color: #ffffff !important; }
+    body.theme-dark select, body.theme-dark input[type="text"] { background-color: #0d1729 !important; color: #f1f5f9 !important; border-color: #243652 !important; }
+    body.theme-dark thead { background-color: #0d1729 !important; }
+    body.theme-dark tbody tr:hover { background-color: rgba(56, 189, 248, 0.06) !important; }
+    .sci-tip { border-bottom: 1px dotted #38bdf8; cursor: help; }
+
+
+    /* Enterprise Left-Sidebar Layout */
+    aside#appSidebar { background: #ffffff; border-right: 1px solid #e2e8f0; }
+    body.theme-dark aside#appSidebar { background: #0b1424 !important; border-right-color: #1e2d45 !important; }
+    #mainNav .nav-btn { width: 100%; justify-content: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.65rem; font-size: 0.8125rem; }
+    body.theme-dark #mainNav .nav-btn.active { background: rgba(2, 132, 199, 0.22) !important; color: #38bdf8 !important; box-shadow: inset 3px 0 0 #38bdf8 !important; }
+    #mainNav .nav-btn.active { background: #0f172a; color: #ffffff; }
+
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #sitrepModal, #sitrepModal * { visibility: visible !important; }
+      #sitrepModal {
+        position: static !important;
+        inset: auto !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #sitrepModalBox {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      #sitrepModal .no-print { display: none !important; }
+    }

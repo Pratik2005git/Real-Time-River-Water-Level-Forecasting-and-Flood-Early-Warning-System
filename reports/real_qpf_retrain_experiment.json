@@ -1,0 +1,93 @@
+{
+  "n_qpf_issuances": 4660,
+  "qpf_range_utc": [
+    "2018-01-01 14:26:00",
+    "2026-11-07 14:14:00"
+  ],
+  "qpf_24h_coverage_pct": {
+    "train": 83.49,
+    "test": 82.36
+  },
+  "causality_max_abs_diff": 0.0,
+  "model_config": "learning_rate=0.0286",
+  "horizons": {
+    "h_6h": {
+      "all": {
+        "n": 18425,
+        "rmse_hybrid_no_qpf": 0.1401,
+        "rmse_hybrid_with_qpf": 0.16,
+        "change_pct": 14.21,
+        "dm_stat": 1.962,
+        "dm_p_value": 0.0497
+      },
+      "obs_ge15": {
+        "n": 1329,
+        "rmse_hybrid_no_qpf": 0.3612,
+        "rmse_hybrid_with_qpf": 0.3666,
+        "change_pct": 1.51,
+        "dm_stat": 0.278,
+        "dm_p_value": 0.7807
+      },
+      "obs_ge29": {
+        "n": 142,
+        "rmse_hybrid_no_qpf": 0.3196,
+        "rmse_hybrid_with_qpf": 0.4479,
+        "change_pct": 40.15,
+        "dm_stat": 2.086,
+        "dm_p_value": 0.0388
+      }
+    },
+    "h_12h": {
+      "all": {
+        "n": 18419,
+        "rmse_hybrid_no_qpf": 0.3642,
+        "rmse_hybrid_with_qpf": 0.3497,
+        "change_pct": -4.0,
+        "dm_stat": -0.442,
+        "dm_p_value": 0.6582
+      },
+      "obs_ge15": {
+        "n": 1329,
+        "rmse_hybrid_no_qpf": 0.9783,
+        "rmse_hybrid_with_qpf": 0.8297,
+        "change_pct": -15.19,
+        "dm_stat": -1.997,
+        "dm_p_value": 0.046
+      },
+      "obs_ge29": {
+        "n": 142,
+        "rmse_hybrid_no_qpf": 0.8513,
+        "rmse_hybrid_with_qpf": 1.1961,
+        "change_pct": 40.5,
+        "dm_stat": 1.266,
+        "dm_p_value": 0.2076
+      }
+    },
+    "h_24h": {
+      "all": {
+        "n": 18407,
+        "rmse_hybrid_no_qpf": 1.044,
+        "rmse_hybrid_with_qpf": 0.6939,
+        "change_pct": -33.53,
+        "dm_stat": -3.865,
+        "dm_p_value": 0.0001
+      },
+      "obs_ge15": {
+        "n": 1329,
+        "rmse_hybrid_no_qpf": 3.2223,
+        "rmse_hybrid_with_qpf": 1.9066,
+        "change_pct": -40.83,
+        "dm_stat": -3.688,
+        "dm_p_value": 0.0002
+      },
+      "obs_ge29": {
+        "n": 142,
+        "rmse_hybrid_no_qpf": 4.4682,
+        "rmse_hybrid_with_qpf": 2.6067,
+        "change_pct": -41.66,
+        "dm_stat": -2.442,
+        "dm_p_value": 0.0158
+      }
+    }
+  }
+}

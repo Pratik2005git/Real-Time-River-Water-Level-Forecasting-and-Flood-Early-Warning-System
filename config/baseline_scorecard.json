@@ -1,0 +1,45 @@
+{
+ "model_version": "006a7cad6adcc951",
+ "overall": 81.35332311862767,
+ "point": 79.47958660736866,
+ "calibration": 75.61741662313072,
+ "gates": {
+  "1": "PASS",
+  "2": "PASS",
+  "3": "PASS",
+  "4": "PASS",
+  "5": "PASS",
+  "6": "PASS",
+  "7": "PASS",
+  "8": "PASS",
+  "9": "PASS",
+  "10": "PASS",
+  "11": "PASS",
+  "12": "WARN"
+ },
+ "components": {
+  "h_6h": {
+   "skill_flood": 0.8565698346984426,
+   "skill_high": 0.813038020525857,
+   "skill_all": 0.7428150755784151,
+   "detect_csi32": 0.96,
+   "peak": 0.9407599999999997
+  },
+  "h_12h": {
+   "skill_flood": 0.8203597956081291,
+   "skill_high": 0.7177969538035669,
+   "skill_all": 0.6423778230313609,
+   "detect_csi32": 0.9607843137254902,
+   "peak": 0.9656666666666661
+  },
+  "h_24h": {
+   "skill_flood": 0.7126187181227389,
+   "skill_high": 0.6870807869085682,
+   "skill_all": 0.6072072356980407,
+   "detect_csi32": 0.7075471698113207,
+   "peak": 0.7607533333333328
+  }
+ },
+ "n_tests": 77,
+ "recorded_model_version": "006a7cad6adcc951"
+}

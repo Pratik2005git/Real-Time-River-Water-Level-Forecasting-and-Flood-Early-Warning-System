@@ -1,0 +1,7 @@
+station_key,usgs_id,name,drain_area_sqmi,stage_missing_pct,last_valid_stage_utc,approved_pct,max_stage_ft,max_discharge_cfs,negative_discharge_rows,suspect_spikes_gt_2ft_per_15min,flatline_runs_ge_48h,status
+gue,11467000,Guerneville (Target GUEC1),1338.0,0.135,2026-11-07 23:45:00,99.48,47.55,72000.0,0,0,0,HEALTHY
+hea,11464000,Healdsburg (Middle HEAC1),793.0,0.435,2026-11-07 23:45:00,99.41,26.84,67300.0,0,0,4,HEALTHY
+hop,11462500,Hopland (Upper HOPC1),362.0,0.425,2026-11-07 23:45:00,94.4,22.95,22200.0,0,0,1,HEALTHY
+cal,11461500,Calpella (Headwaters),92.2,0.263,2026-11-07 23:45:00,94.41,21.55,7740.0,0,0,3,HEALTHY
+lag,11465750,Laguna de Santa Rosa,79.6,0.321,2026-11-07 23:45:00,95.95,75.2,4670.0,214,0,22,HEALTHY
+dry,11465200,Dry Creek,162.0,46.557,2022-10-01 07:45:00,88.16,15.85,8430.0,0,0,0,QUARANTINED

@@ -1,0 +1,26 @@
+{
+  "name": "HydroAudit-Hybrid Flood Platform",
+  "short_name": "HydroAudit",
+  "description": "Audited physics-informed Russian River flood forecasting (+1h to +24h), 3D Wave Simulator, and offline-resilient early warning portal.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1120",
+  "theme_color": "#0ea5e9",
+  "categories": ["weather", "utilities", "education"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

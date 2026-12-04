@@ -1,0 +1,16 @@
+\begin{table}
+\caption{Feature-group ablation (same hyper-parameters, test period).}
+\label{tab:abl}
+\begin{tabular}{lrrrr}
+\toprule
+Model & +6h RMSE all & +6h RMSE >=29 & +12h RMSE all & +12h RMSE >=29 \\
+\midrule
+M1\_Stage\_Only & 0.228 & 0.681 & 0.559 & 2.018 \\
+M2\_Stage\_Plus\_Rain & 0.169 & 0.422 & 0.430 & 1.003 \\
+M3\_Stage\_Rain\_Upstream & 0.142 & 0.330 & 0.369 & 0.854 \\
+M4\_Stage\_Rain\_Upstream\_Antecedent & 0.144 & 0.292 & 0.372 & 0.866 \\
+M5\_Full\_Physics\_Informed & 0.140 & 0.320 & 0.364 & 0.851 \\
+M5b\_Full\_with\_4h\_Rain\_Latency & 0.162 & 0.367 & 0.418 & 1.135 \\
+\bottomrule
+\end{tabular}
+\end{table}

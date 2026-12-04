@@ -1,0 +1,21 @@
+{
+ "python": "3.15.1",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "numpy": "2.5.4",
+ "pandas": "3.1.0",
+ "scikit_learn": "1.9.1",
+ "scipy": "1.18.1",
+ "raw_file_sha256": {
+  "cnrfc_qpf.zip": "ddad5b3859411479b5880ee83af77551cb1ba2f5045f286000e798ca485fc11e",
+  "iem_asos_sts_uki_hourly_precip_met_2015_2026.csv": "df8c0d4b9147757c954b16902fb1439495072c4f26fc3b1336c130507e6f9318",
+  "source_manifest.json": "4541bec4631bef877dff9b11ad14fc2f6730d34fa461f85512ca94c34adfac09",
+  "usgs_11461500_calpella_iv_15min.rdb": "ee14e5cfb7c6edce605c67b987b93b4ac078311c1e6e709044c57aaf19199f9e",
+  "usgs_11462500_hopland_iv_15min.rdb": "c6d22ae52f4135682e7d9725f1d6b67d35f6de9c4fd5b00265fbd66e1a84419b",
+  "usgs_11464000_healdsburg_iv_15min.rdb": "6a9e32685b48d69301388dea71b2b70ddd29a3738d08e84bc44975a7369df0a3",
+  "usgs_11465200_dry_creek_iv_15min.rdb": "5fcc347810c4e945ee51f5929f6486ec1b421d3ed4ba06d029f9cf2ff0bda5b1",
+  "usgs_11465750_laguna_santa_rosa_iv_15min.rdb": "5375afab325951dd0322d2486857eb4637d807d3ae14438867deb4945dc017ec",
+  "usgs_11467000_guerneville_iv_15min.rdb": "ece6f86fda6f3a4f150f7e5f2afd2d1310e31c380f252d0f5c640d0790dd86de",
+  "usgs_russian_river_all_stations_daily_1980_2026.rdb": "909bf7a279462e99089878c8a6f9ec27da17eaea00f25596a55ce0d672cf0977",
+  "usgs_russian_river_station_metadata.rdb": "110e48082e18fdd1cb050dda0d2b5af39974cd92b6aa8d0c1a42ac24163026bb"
+ }
+}

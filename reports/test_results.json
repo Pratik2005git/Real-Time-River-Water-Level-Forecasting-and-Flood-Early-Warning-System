@@ -1,0 +1,318 @@
+{
+ "overall_status": "PASS",
+ "n_tests": 77,
+ "n_passed": 77,
+ "n_failed": 0,
+ "n_skipped": 0,
+ "cases": [
+  {
+   "name": "tests.test_api::test_health_reports_truthfully",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_api::test_rejects_unordered_records",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_api::test_issue_returns_model_forecast_with_intervals",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_api::test_forecast_depends_on_inputs_not_a_fixed_formula",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_api::test_abstains_on_stale_data_short_history_and_missing_target",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_api::test_degrades_when_upstream_missing",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_api::test_replay_uses_stored_data_and_returns_observed",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_cnrfc_downloader::test_good_files_are_kept",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_cnrfc_downloader::test_original_bug_is_caught_every_file_rejected_and_nothing_saved",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_cnrfc_downloader::test_html_error_page_and_missing_files",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_cnrfc_downloader::test_previously_saved_bad_file_is_removed_not_trusted",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_cnrfc_downloader::test_validator_rules",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_cnrfc_downloader::test_qpf_listing_filters_by_date_range",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_conformal::test_split_conformal_coverage_near_nominal",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_conformal::test_finite_sample_quantile_is_conservative",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_conformal::test_aci_restores_coverage_under_shift",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_conformal::test_aci_only_uses_observable_feedback",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_features_causal::test_features_at_t_unchanged_by_future_data",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_features_causal::test_target_is_future_value_and_not_a_feature",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_features_causal::test_split_purge_masks_never_reach_into_later_periods",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_features_causal::test_antecedent_index_matches_direct_formula",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_hardening::test_rioc1_categories_and_ood_guard",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_hardening::test_rating_curve_drift_detects_shift",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_hardening::test_alert_dispatch_retries_with_exponential_backoff",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_hardening::test_rate_limiter_and_api_key_verification",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_loader::test_parse_converts_to_utc_and_drops_duplicates",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_loader::test_unknown_timezone_raises",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_loader::test_manifest_hashes_match_raw_files",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_metrics::test_rmse_mae_known_values",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_metrics::test_kge_perfect_and_degraded",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_metrics::test_pss_reference",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_metrics::test_contingency_counts",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_metrics::test_diebold_mariano_detects_better_model_and_antisymmetric",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_metrics::test_episodes_split_on_gap",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_metrics::test_block_bootstrap_interval_contains_point_estimate",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_monitoring::test_log_roundtrip_ignores_torn_lines_and_can_be_disabled",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_monitoring::test_log_rotation",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_monitoring::test_psi_small_for_same_distribution_and_large_for_shift",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_monitoring::test_input_drift_verdicts",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_monitoring::test_performance_drift_alerts_only_when_error_grows",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_monitoring::test_service_health_rates",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_monitoring::test_api_logs_every_request_without_leaking_internal_fields",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_nws_comparison::test_issue_time_from_file_name",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_nws_comparison::test_parser_handles_both_layouts_and_marks_forecast_rows[_layout_a-GUEC1_hourly.csv]",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_nws_comparison::test_parser_handles_both_layouts_and_marks_forecast_rows[_layout_b-RussianNapa_all.csv]",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_nws_comparison::test_parser_fails_loudly_instead_of_guessing",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_nws_comparison::test_observed_consistency_detects_offset",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_nws_comparison::test_pairs_and_comparison_rank_the_better_forecaster_first",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_nws_comparison::test_mislabelled_zip_is_rejected_with_a_clear_message",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_nws_comparison::test_real_cnrfc_layout_wide_header_station_row_then_parameter_row",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_nws_comparison::test_rioc1_qine_cycle_loads_kcfs_and_cfs",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_nws_comparison::test_observed_flow_consistency_and_rating_curve",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_qpf::test_prorates_periods_and_sums_horizons",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_qpf::test_never_uses_an_issuance_from_the_future",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_qpf::test_stale_or_too_short_forecasts_are_missing_not_zero",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_qpf::test_synthetic_table_matches_observed_rain_when_perfect",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_qpf::test_parse_cnrfc_qpf_file_ignores_freezing_levels",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_qpf::test_qpf_promotion_constants_and_missing_fallback",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_qpf::test_api_accepts_optional_qpf_fields",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_regression_check::test_identical_state_passes",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_regression_check::test_improvement_is_informational_only",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_regression_check::test_score_regressions_are_blocked",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_regression_check::test_flood_skill_drop_blocked_other_component_only_warns",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_regression_check::test_gate_regression_and_fail_blocked_but_existing_warn_allowed",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_regression_check::test_failing_tests_deleted_tests_bad_data_and_stale_reports_blocked",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_routing::test_old_unstable_parameters_rejected",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_routing::test_coefficients_sum_to_one_and_nonnegative",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_routing::test_steady_state_and_volume_conservation",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_routing::test_forecast_uses_no_future_inflow",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_routing::test_fitted_parameters_are_stable",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_shadow_and_reservoir::test_parse_multi_site_usgs_rdb_and_iem_csv",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_shadow_and_reservoir::test_reservoir_features_are_strictly_causal",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_upgrades::test_cqr_achieves_nominal_coverage_and_roundtrips",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_upgrades::test_cqr_quantile_trainer_helper_exists",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_upgrades::test_sensor_anomaly_detector_flags_target_and_upstream_spikes",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_upgrades::test_causal_expanding_blend_beats_worse_component",
+   "outcome": "passed"
+  },
+  {
+   "name": "tests.test_upgrades::test_hetero_stack_is_deterministic_and_convex",
+   "outcome": "passed"
+  }
+ ],
+ "stdout_tail": "........................................................................ [ 93%]\n.....                                                                    [100%]\n77 passed in 24.43s\n"
+}

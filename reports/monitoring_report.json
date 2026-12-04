@@ -1,0 +1,64 @@
+{
+  "service": {
+    "status": "ok",
+    "n": 14,
+    "by_status": {
+      "OK": 12,
+      "REJECTED": 2
+    },
+    "abstain_rate": 0.0,
+    "error_rate": 0.14285714285714285,
+    "degraded_mode_requests": 0,
+    "latency_ms_p50": 25873.65,
+    "latency_ms_p95": 46175.33499999999,
+    "top_abstain_reasons": {}
+  },
+  "input_drift": {
+    "status": "insufficient_data",
+    "n": 12,
+    "needed": 30
+  },
+  "performance": {
+    "horizons": {
+      "1": {
+        "n": 1,
+        "status": "insufficient_data"
+      },
+      "3": {
+        "n": 1,
+        "status": "insufficient_data"
+      },
+      "6": {
+        "n": 1,
+        "status": "insufficient_data"
+      },
+      "12": {
+        "n": 1,
+        "status": "insufficient_data"
+      },
+      "24": {
+        "n": 1,
+        "status": "insufficient_data"
+      }
+    },
+    "status": "insufficient_data"
+  },
+  "rating_curve_drift": {
+    "status": "SHIFT",
+    "n_recent": 18431,
+    "mean_shift_all_ft": -0.4713363137088391,
+    "rmse_all_ft": 0.700068293295703,
+    "n_flood_ge29ft": 142,
+    "mean_shift_ge29ft": 0.9030769756504992,
+    "rmse_ge29ft": 1.079146994721892,
+    "alert_threshold_ft": 0.5
+  },
+  "alerts": [],
+  "advisories": [
+    "USGS rating-curve shift (+0.90 ft at >=29 ft vs 2018-2023 training period; physical channel/rating shift)"
+  ],
+  "alert_delivery": {
+    "status": "no_alerts",
+    "attempts": 0
+  }
+}

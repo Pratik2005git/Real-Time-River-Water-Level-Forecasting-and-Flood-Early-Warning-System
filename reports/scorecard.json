@@ -1,0 +1,35 @@
+{
+ "point_forecast_score": 79.47958660736866,
+ "interval_calibration_score": 75.61741662313072,
+ "audit_gate_score": 95.83333333333334,
+ "overall_score": 81.35332311862767,
+ "formula": "0.70*point + 0.15*calibration + 0.15*gates",
+ "model_config": "learning_rate=0.0286",
+ "model_version": "809161e5e77b9ce7",
+ "point_components_by_horizon": {
+  "h_6h": {
+   "skill_flood": 0.8565698346984426,
+   "skill_high": 0.813038020525857,
+   "skill_all": 0.7428150755784151,
+   "detect_csi32": 0.96,
+   "peak": 0.9407599999999997
+  },
+  "h_12h": {
+   "skill_flood": 0.8203597956081291,
+   "skill_high": 0.7177969538035669,
+   "skill_all": 0.6423778230313609,
+   "detect_csi32": 0.9607843137254902,
+   "peak": 0.9656666666666661
+  },
+  "h_24h": {
+   "skill_flood": 0.7126187181227389,
+   "skill_high": 0.6870807869085682,
+   "skill_all": 0.6072072356980407,
+   "detect_csi32": 0.7075471698113207,
+   "peak": 0.7607533333333328
+  }
+ },
+ "persistence_point_score_reference": 13.348491426773633,
+ "test_period_only": true,
+ "interpretation": "score is a relative yardstick for comparing versions; skill components are zero for persistence by construction"
+}

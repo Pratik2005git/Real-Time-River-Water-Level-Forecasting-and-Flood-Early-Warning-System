@@ -1,0 +1,10 @@
+{
+ "max_iter": 300,
+ "learning_rate": 0.0286,
+ "max_leaf_nodes": 24,
+ "min_samples_leaf": 40,
+ "l2_regularization": 1.0,
+ "w15": 1.0,
+ "w29": 1.0,
+ "random_state": 0
+}

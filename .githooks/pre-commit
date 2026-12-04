@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Install once:  git config core.hooksPath .githooks
+set -e
+python run_pipeline.py check --fast

@@ -1,0 +1,861 @@
+{
+  "dl_baselines": {
+    "torch_available": true,
+    "horizons": {
+      "h_6h": {
+        "backend": "pytorch_2.15.0+cpu",
+        "device": "cpu",
+        "seq_len_h": 24,
+        "models": {
+          "LSTM_1Layer": {
+            "train_seconds": 32.48,
+            "infer_ms_per_sample": 0.0126,
+            "n_params": 26177,
+            "metrics": {
+              "Overall": {
+                "n": 18425,
+                "RMSE_ft": 0.14881295025275793,
+                "MAE_ft": 0.05300942398697906,
+                "KGE": 0.9978932411496968,
+                "dm_v8_vs_dl_stat": -2.8778846727986256,
+                "dm_v8_vs_dl_p": 0.004008116055461789
+              },
+              "High_Water_ge_15ft": {
+                "n": 1329,
+                "RMSE_ft": 0.38333805789269565,
+                "MAE_ft": 0.2371445400287461,
+                "KGE": 0.9938297057410613,
+                "dm_v8_vs_dl_stat": -2.4836225344782528,
+                "dm_v8_vs_dl_p": 0.013127963034382394
+              },
+              "Flood_ge_29ft": {
+                "n": 142,
+                "RMSE_ft": 0.5792374450160962,
+                "MAE_ft": 0.367912127106962,
+                "KGE": 0.9772920353484815,
+                "dm_v8_vs_dl_stat": -1.8976159541393598,
+                "dm_v8_vs_dl_p": 0.05979098593239539
+              }
+            }
+          },
+          "GRU_1Layer": {
+            "train_seconds": 34.12,
+            "infer_ms_per_sample": 0.0116,
+            "n_params": 19649,
+            "metrics": {
+              "Overall": {
+                "n": 18425,
+                "RMSE_ft": 0.1427512689592457,
+                "MAE_ft": 0.054997671105214266,
+                "KGE": 0.9948287876683475,
+                "dm_v8_vs_dl_stat": -3.8528188677989963,
+                "dm_v8_vs_dl_p": 0.00011716138415033068
+              },
+              "High_Water_ge_15ft": {
+                "n": 1329,
+                "RMSE_ft": 0.3474861950901153,
+                "MAE_ft": 0.2202985865792065,
+                "KGE": 0.9926103902656327,
+                "dm_v8_vs_dl_stat": -2.793143571382309,
+                "dm_v8_vs_dl_p": 0.005294791099026253
+              },
+              "Flood_ge_29ft": {
+                "n": 142,
+                "RMSE_ft": 0.40602350707788243,
+                "MAE_ft": 0.29356960121174924,
+                "KGE": 0.9841668277309236,
+                "dm_v8_vs_dl_stat": -1.3613103039318433,
+                "dm_v8_vs_dl_p": 0.1755871431469249
+              }
+            }
+          },
+          "CNN1D_2Conv": {
+            "train_seconds": 25.73,
+            "infer_ms_per_sample": 0.0042,
+            "n_params": 12241,
+            "metrics": {
+              "Overall": {
+                "n": 18425,
+                "RMSE_ft": 0.18460780757509862,
+                "MAE_ft": 0.07039817010753838,
+                "KGE": 0.9886153800837479,
+                "dm_v8_vs_dl_stat": -8.168033059989124,
+                "dm_v8_vs_dl_p": 3.3352364066476306e-16
+              },
+              "High_Water_ge_15ft": {
+                "n": 1329,
+                "RMSE_ft": 0.49700619811941055,
+                "MAE_ft": 0.3554885621407007,
+                "KGE": 0.9830945369137801,
+                "dm_v8_vs_dl_stat": -6.952507528105641,
+                "dm_v8_vs_dl_p": 5.6120209591114396e-12
+              },
+              "Flood_ge_29ft": {
+                "n": 142,
+                "RMSE_ft": 0.6271415911563677,
+                "MAE_ft": 0.5125526979166857,
+                "KGE": 0.9828607196180642,
+                "dm_v8_vs_dl_stat": -3.6389918711148783,
+                "dm_v8_vs_dl_p": 0.0003832079584744457
+              }
+            }
+          },
+          "PatchTST_Lite": {
+            "train_seconds": 52.52,
+            "infer_ms_per_sample": 0.0063,
+            "n_params": 45313,
+            "metrics": {
+              "Overall": {
+                "n": 18425,
+                "RMSE_ft": 0.18199106840441304,
+                "MAE_ft": 0.07137590555261562,
+                "KGE": 0.9947101307801767,
+                "dm_v8_vs_dl_stat": -7.680807808825685,
+                "dm_v8_vs_dl_p": 1.6597999418722484e-14
+              },
+              "High_Water_ge_15ft": {
+                "n": 1329,
+                "RMSE_ft": 0.5050473912574126,
+                "MAE_ft": 0.36759359711583534,
+                "KGE": 0.9934831118414011,
+                "dm_v8_vs_dl_stat": -7.1559609674132565,
+                "dm_v8_vs_dl_p": 1.3699912851494306e-12
+              },
+              "Flood_ge_29ft": {
+                "n": 142,
+                "RMSE_ft": 0.6583382388892552,
+                "MAE_ft": 0.5240138091167934,
+                "KGE": 0.9484545441701117,
+                "dm_v8_vs_dl_stat": -4.057113416083919,
+                "dm_v8_vs_dl_p": 8.19145522275185e-05
+              }
+            }
+          }
+        },
+        "v8_hybrid_ref": {
+          "Overall": {
+            "n": 18425,
+            "RMSE_ft": 0.12737208794092794,
+            "MAE_ft": 0.04427101763907734,
+            "KGE": 0.9993679938496196,
+            "dm_v8_vs_dl_stat": null,
+            "dm_v8_vs_dl_p": null
+          },
+          "High_Water_ge_15ft": {
+            "n": 1329,
+            "RMSE_ft": 0.2986046733905125,
+            "MAE_ft": 0.1937909706546275,
+            "KGE": 0.9925666947350948,
+            "dm_v8_vs_dl_stat": null,
+            "dm_v8_vs_dl_p": null
+          },
+          "Flood_ge_29ft": {
+            "n": 142,
+            "RMSE_ft": 0.3113348458936223,
+            "MAE_ft": 0.22034718309859136,
+            "KGE": 0.9828104367719067,
+            "dm_v8_vs_dl_stat": null,
+            "dm_v8_vs_dl_p": null
+          }
+        }
+      },
+      "h_12h": {
+        "backend": "pytorch_2.15.0+cpu",
+        "device": "cpu",
+        "seq_len_h": 24,
+        "models": {
+          "LSTM_1Layer": {
+            "train_seconds": 18.68,
+            "infer_ms_per_sample": 0.0139,
+            "n_params": 26177,
+            "metrics": {
+              "Overall": {
+                "n": 18419,
+                "RMSE_ft": 0.3550580371763098,
+                "MAE_ft": 0.1263303177648708,
+                "KGE": 0.9961481024196943,
+                "dm_v8_vs_dl_stat": -1.095999999997521,
+                "dm_v8_vs_dl_p": 0.2730931050585834
+              },
+              "High_Water_ge_15ft": {
+                "n": 1329,
+                "RMSE_ft": 0.9042693595907026,
+                "MAE_ft": 0.6230648352482698,
+                "KGE": 0.9798840711657615,
+                "dm_v8_vs_dl_stat": 0.21294282608809023,
+                "dm_v8_vs_dl_p": 0.8314042404958103
+              },
+              "Flood_ge_29ft": {
+                "n": 142,
+                "RMSE_ft": 1.0259745944252663,
+                "MAE_ft": 0.7086795275060223,
+                "KGE": 0.9391077520745862,
+                "dm_v8_vs_dl_stat": -1.587161879824909,
+                "dm_v8_vs_dl_p": 0.11471601285367458
+              }
+            }
+          },
+          "GRU_1Layer": {
+            "train_seconds": 30.99,
+            "infer_ms_per_sample": 0.0114,
+            "n_params": 19649,
+            "metrics": {
+              "Overall": {
+                "n": 18419,
+                "RMSE_ft": 0.34968512129900736,
+                "MAE_ft": 0.13590520587466678,
+                "KGE": 0.9859060286356822,
+                "dm_v8_vs_dl_stat": -0.6227342482184551,
+                "dm_v8_vs_dl_p": 0.5334668828094534
+              },
+              "High_Water_ge_15ft": {
+                "n": 1329,
+                "RMSE_ft": 0.8963748097285975,
+                "MAE_ft": 0.578557458364589,
+                "KGE": 0.9786199882713325,
+                "dm_v8_vs_dl_stat": 0.3566053677633652,
+                "dm_v8_vs_dl_p": 0.7214439083370807
+              },
+              "Flood_ge_29ft": {
+                "n": 142,
+                "RMSE_ft": 1.2256954568026073,
+                "MAE_ft": 0.814873771570413,
+                "KGE": 0.9344578141380258,
+                "dm_v8_vs_dl_stat": -1.9465188901262864,
+                "dm_v8_vs_dl_p": 0.05358064581275718
+              }
+            }
+          },
+          "CNN1D_2Conv": {
+            "train_seconds": 29.79,
+            "infer_ms_per_sample": 0.0042,
+            "n_params": 12241,
+            "metrics": {
+              "Overall": {
+                "n": 18419,
+                "RMSE_ft": 0.48066983189800716,
+                "MAE_ft": 0.1638413400148624,
+                "KGE": 0.9814055304570115,
+                "dm_v8_vs_dl_stat": -4.222459138025437,
+                "dm_v8_vs_dl_p": 2.428106552152302e-05
+              },
+              "High_Water_ge_15ft": {
+                "n": 1329,
+                "RMSE_ft": 1.4134005974660329,
+                "MAE_ft": 0.9381213890263871,
+                "KGE": 0.9564398902559168,
+                "dm_v8_vs_dl_stat": -3.8937629447019613,
+                "dm_v8_vs_dl_p": 0.000103606210742044
+              },
+              "Flood_ge_29ft": {
+                "n": 142,
+                "RMSE_ft": 2.165041336599773,
+                "MAE_ft": 1.531111530774916,
+                "KGE": 0.8141278159947656,
+                "dm_v8_vs_dl_stat": -2.264726144484628,
+                "dm_v8_vs_dl_p": 0.025054411878093832
+              }
+            }
+          },
+          "PatchTST_Lite": {
+            "train_seconds": 43.35,
+            "infer_ms_per_sample": 0.0063,
+            "n_params": 45313,
+            "metrics": {
+              "Overall": {
+                "n": 18419,
+                "RMSE_ft": 0.4507901784551799,
+                "MAE_ft": 0.14819866840025459,
+                "KGE": 0.9823907452278293,
+                "dm_v8_vs_dl_stat": -3.315782519913998,
+                "dm_v8_vs_dl_p": 0.0009156354034037971
+              },
+              "High_Water_ge_15ft": {
+                "n": 1329,
+                "RMSE_ft": 1.332852668089517,
+                "MAE_ft": 0.8074936956135826,
+                "KGE": 0.9636351475082825,
+                "dm_v8_vs_dl_stat": -2.978836803223394,
+                "dm_v8_vs_dl_p": 0.002945978749465578
+              },
+              "Flood_ge_29ft": {
+                "n": 142,
+                "RMSE_ft": 2.002571026128684,
+                "MAE_ft": 1.398087101830563,
+                "KGE": 0.8058154898339928,
+                "dm_v8_vs_dl_stat": -2.39911146428464,
+                "dm_v8_vs_dl_p": 0.017741877733713766
+              }
+            }
+          }
+        },
+        "v8_hybrid_ref": {
+          "Overall": {
+            "n": 18419,
+            "RMSE_ft": 0.34354187603494357,
+            "MAE_ft": 0.11383334600141158,
+            "KGE": 0.9973071450964195,
+            "dm_v8_vs_dl_stat": null,
+            "dm_v8_vs_dl_p": null
+          },
+          "High_Water_ge_15ft": {
+            "n": 1329,
+            "RMSE_ft": 0.9111190768855961,
+            "MAE_ft": 0.6081992475545523,
+            "KGE": 0.9721096071528692,
+            "dm_v8_vs_dl_stat": null,
+            "dm_v8_vs_dl_p": null
+          },
+          "Flood_ge_29ft": {
+            "n": 142,
+            "RMSE_ft": 0.8135159547679269,
+            "MAE_ft": 0.5650471830985916,
+            "KGE": 0.9240038174247142,
+            "dm_v8_vs_dl_stat": null,
+            "dm_v8_vs_dl_p": null
+          }
+        }
+      },
+      "h_24h": {
+        "backend": "pytorch_2.15.0+cpu",
+        "device": "cpu",
+        "seq_len_h": 24,
+        "models": {
+          "LSTM_1Layer": {
+            "train_seconds": 15.81,
+            "infer_ms_per_sample": 0.0142,
+            "n_params": 27201,
+            "metrics": {
+              "Overall": {
+                "n": 18407,
+                "RMSE_ft": 0.8436794288798231,
+                "MAE_ft": 0.2690222419763159,
+                "KGE": 0.9778799042508955,
+                "dm_v8_vs_dl_stat": -1.6980892450144964,
+                "dm_v8_vs_dl_p": 0.08950782195201516
+              },
+              "High_Water_ge_15ft": {
+                "n": 1329,
+                "RMSE_ft": 2.6451590542257404,
+                "MAE_ft": 1.6133831122963833,
+                "KGE": 0.8789896189281582,
+                "dm_v8_vs_dl_stat": -1.8281540713315327,
+                "dm_v8_vs_dl_p": 0.06775066776362394
+              },
+              "Flood_ge_29ft": {
+                "n": 142,
+                "RMSE_ft": 4.1585583641869475,
+                "MAE_ft": 3.057890276787147,
+                "KGE": 0.48070525994643654,
+                "dm_v8_vs_dl_stat": -1.2765679135992165,
+                "dm_v8_vs_dl_p": 0.20385334476369352
+              }
+            }
+          },
+          "GRU_1Layer": {
+            "train_seconds": 27.2,
+            "infer_ms_per_sample": 0.0111,
+            "n_params": 20417,
+            "metrics": {
+              "Overall": {
+                "n": 18407,
+                "RMSE_ft": 0.7031083126833405,
+                "MAE_ft": 0.2534792402863159,
+                "KGE": 0.9761146993463468,
+                "dm_v8_vs_dl_stat": -0.1565157758768485,
+                "dm_v8_vs_dl_p": 0.8756282017274525
+              },
+              "High_Water_ge_15ft": {
+                "n": 1329,
+                "RMSE_ft": 2.060214005915494,
+                "MAE_ft": 1.319227296219588,
+                "KGE": 0.9071943790039195,
+                "dm_v8_vs_dl_stat": -0.556338585242016,
+                "dm_v8_vs_dl_p": 0.5780731420058682
+              },
+              "Flood_ge_29ft": {
+                "n": 142,
+                "RMSE_ft": 3.197185685271352,
+                "MAE_ft": 2.3293520701141426,
+                "KGE": 0.6985026416139225,
+                "dm_v8_vs_dl_stat": -0.6455827602253811,
+                "dm_v8_vs_dl_p": 0.5195988062582263
+              }
+            }
+          },
+          "CNN1D_2Conv": {
+            "train_seconds": 21.47,
+            "infer_ms_per_sample": 0.0043,
+            "n_params": 12817,
+            "metrics": {
+              "Overall": {
+                "n": 18407,
+                "RMSE_ft": 0.7678953946049965,
+                "MAE_ft": 0.257548744758253,
+                "KGE": 0.9673791560311081,
+                "dm_v8_vs_dl_stat": -0.771639249147245,
+                "dm_v8_vs_dl_p": 0.4403380274532484
+              },
+              "High_Water_ge_15ft": {
+                "n": 1329,
+                "RMSE_ft": 2.4640902968239096,
+                "MAE_ft": 1.5600957159666617,
+                "KGE": 0.8355110364514874,
+                "dm_v8_vs_dl_stat": -1.273426894623538,
+                "dm_v8_vs_dl_p": 0.20308944679837798
+              },
+              "Flood_ge_29ft": {
+                "n": 142,
+                "RMSE_ft": 4.928370808062481,
+                "MAE_ft": 3.8040119729411437,
+                "KGE": 0.46553842381858446,
+                "dm_v8_vs_dl_stat": -1.3466501442227838,
+                "dm_v8_vs_dl_p": 0.1802535730406114
+              }
+            }
+          },
+          "PatchTST_Lite": {
+            "train_seconds": 24.7,
+            "infer_ms_per_sample": 0.0063,
+            "n_params": 46081,
+            "metrics": {
+              "Overall": {
+                "n": 18407,
+                "RMSE_ft": 0.8780323203854274,
+                "MAE_ft": 0.317628368548974,
+                "KGE": 0.9648604903017401,
+                "dm_v8_vs_dl_stat": -1.9657615411586202,
+                "dm_v8_vs_dl_p": 0.04934117185753672
+              },
+              "High_Water_ge_15ft": {
+                "n": 1329,
+                "RMSE_ft": 2.758026912572523,
+                "MAE_ft": 1.7552660803991305,
+                "KGE": 0.8656180180429857,
+                "dm_v8_vs_dl_stat": -2.014078652158848,
+                "dm_v8_vs_dl_p": 0.04420260945705334
+              },
+              "Flood_ge_29ft": {
+                "n": 142,
+                "RMSE_ft": 4.63159871242321,
+                "MAE_ft": 3.8068143830836654,
+                "KGE": 0.4141768730298866,
+                "dm_v8_vs_dl_stat": -1.6805403448887486,
+                "dm_v8_vs_dl_p": 0.09506629764474363
+              }
+            }
+          }
+        },
+        "v8_hybrid_ref": {
+          "Overall": {
+            "n": 18407,
+            "RMSE_ft": 0.6939019015383575,
+            "MAE_ft": 0.22861357092410498,
+            "KGE": 0.9850812144086635,
+            "dm_v8_vs_dl_stat": null,
+            "dm_v8_vs_dl_p": null
+          },
+          "High_Water_ge_15ft": {
+            "n": 1329,
+            "RMSE_ft": 1.9065597959118694,
+            "MAE_ft": 1.3623418359668922,
+            "KGE": 0.9387923389422493,
+            "dm_v8_vs_dl_stat": null,
+            "dm_v8_vs_dl_p": null
+          },
+          "Flood_ge_29ft": {
+            "n": 142,
+            "RMSE_ft": 2.60667977107731,
+            "MAE_ft": 2.0570753521126757,
+            "KGE": 0.6971183157707737,
+            "dm_v8_vs_dl_stat": null,
+            "dm_v8_vs_dl_p": null
+          }
+        }
+      }
+    }
+  },
+  "feature_interpretability": {
+    "method": "TreeSHAP",
+    "horizons": {
+      "h_6h": {
+        "method_used": "TreeSHAP_EnsembleWeighted",
+        "n_high_water_samples": 1329,
+        "top_features": [
+          {
+            "feature": "gue_dh_1h",
+            "raw_importance": 0.38810739385481346,
+            "normalized_share": 0.2357057974901674
+          },
+          {
+            "feature": "gue_dh_2h",
+            "raw_importance": 0.20006732940173613,
+            "normalized_share": 0.12150510445056127
+          },
+          {
+            "feature": "hea_dh_6h",
+            "raw_importance": 0.1395643651832112,
+            "normalized_share": 0.08476037951759254
+          },
+          {
+            "feature": "gue_dh_3h",
+            "raw_importance": 0.10128704883876544,
+            "normalized_share": 0.06151375882031691
+          },
+          {
+            "feature": "hea_dq_3h",
+            "raw_importance": 0.09427363256335727,
+            "normalized_share": 0.05725436334756793
+          },
+          {
+            "feature": "phys_dh",
+            "raw_importance": 0.09052481978200086,
+            "normalized_share": 0.054977630360096175
+          },
+          {
+            "feature": "rain_sum_3h",
+            "raw_importance": 0.08365114232528476,
+            "normalized_share": 0.05080310121615634
+          },
+          {
+            "feature": "gue_dq_6h",
+            "raw_importance": 0.07566776398870521,
+            "normalized_share": 0.04595462734710879
+          },
+          {
+            "feature": "rain_sum_6h",
+            "raw_importance": 0.06280295700759955,
+            "normalized_share": 0.038141559013314216
+          },
+          {
+            "feature": "hea_dh_1h",
+            "raw_importance": 0.053936397202264987,
+            "normalized_share": 0.03275671043016031
+          },
+          {
+            "feature": "hea_h",
+            "raw_importance": 0.0370339104967662,
+            "normalized_share": 0.02249147412812552
+          },
+          {
+            "feature": "hea_dh_3h",
+            "raw_importance": 0.03416240716519936,
+            "normalized_share": 0.02074754965392231
+          }
+        ]
+      },
+      "h_12h": {
+        "method_used": "TreeSHAP_EnsembleWeighted",
+        "n_high_water_samples": 1329,
+        "top_features": [
+          {
+            "feature": "hea_dh_6h",
+            "raw_importance": 0.4693336458350395,
+            "normalized_share": 0.13555300215812008
+          },
+          {
+            "feature": "gue_dh_1h",
+            "raw_importance": 0.3757578328105668,
+            "normalized_share": 0.10852642416308644
+          },
+          {
+            "feature": "hea_dh_1h",
+            "raw_importance": 0.3739657021934075,
+            "normalized_share": 0.1080088207745989
+          },
+          {
+            "feature": "rain_sum_3h",
+            "raw_importance": 0.3093408682688533,
+            "normalized_share": 0.08934386817599015
+          },
+          {
+            "feature": "gue_dh_2h",
+            "raw_importance": 0.2426769243709814,
+            "normalized_share": 0.07008997958042766
+          },
+          {
+            "feature": "gue_dq_6h",
+            "raw_importance": 0.18430046894958507,
+            "normalized_share": 0.05322968444083475
+          },
+          {
+            "feature": "hea_dq_3h",
+            "raw_importance": 0.1447085337087913,
+            "normalized_share": 0.04179473676391967
+          },
+          {
+            "feature": "rain_sum_6h",
+            "raw_importance": 0.1305318177370022,
+            "normalized_share": 0.03770021588783823
+          },
+          {
+            "feature": "phys_dh",
+            "raw_importance": 0.10836907630652902,
+            "normalized_share": 0.03129917014220526
+          },
+          {
+            "feature": "gue_h",
+            "raw_importance": 0.10405711632674385,
+            "normalized_share": 0.030053789322755157
+          },
+          {
+            "feature": "rain_sum_168h",
+            "raw_importance": 0.08933953192897211,
+            "normalized_share": 0.025803054760386555
+          },
+          {
+            "feature": "gue_q",
+            "raw_importance": 0.08879305749021286,
+            "normalized_share": 0.025645221944789683
+          }
+        ]
+      },
+      "h_24h": {
+        "method_used": "TreeSHAP",
+        "n_high_water_samples": 1329,
+        "top_features": [
+          {
+            "feature": "qpf_12h",
+            "raw_importance": 0.9339549458495429,
+            "normalized_share": 0.13640103487313485
+          },
+          {
+            "feature": "hea_dq_3h",
+            "raw_importance": 0.6330399482397292,
+            "normalized_share": 0.09245339343151254
+          },
+          {
+            "feature": "hea_dh_6h",
+            "raw_importance": 0.6001135057388293,
+            "normalized_share": 0.08764459526435016
+          },
+          {
+            "feature": "qpf_24h",
+            "raw_importance": 0.3590031263992835,
+            "normalized_share": 0.052431220779082154
+          },
+          {
+            "feature": "qpf_6h",
+            "raw_importance": 0.358547189625958,
+            "normalized_share": 0.05236463271935327
+          },
+          {
+            "feature": "gue_dq_6h",
+            "raw_importance": 0.29914198466374253,
+            "normalized_share": 0.04368869875732869
+          },
+          {
+            "feature": "gue_h",
+            "raw_importance": 0.29735245680294387,
+            "normalized_share": 0.04342734412428993
+          },
+          {
+            "feature": "hop_q",
+            "raw_importance": 0.27556948446799784,
+            "normalized_share": 0.04024601296661098
+          },
+          {
+            "feature": "rain_sum_3h",
+            "raw_importance": 0.2546575270739196,
+            "normalized_share": 0.03719189066397617
+          },
+          {
+            "feature": "hop_dh_6h",
+            "raw_importance": 0.23149534737243382,
+            "normalized_share": 0.03380913082610586
+          },
+          {
+            "feature": "gue_q",
+            "raw_importance": 0.2246793658241752,
+            "normalized_share": 0.032813679235009045
+          },
+          {
+            "feature": "hea_dh_1h",
+            "raw_importance": 0.21791970814922812,
+            "normalized_share": 0.03182645355956469
+          }
+        ]
+      }
+    }
+  },
+  "shadow_telemetry": {
+    "shadow_csv_exists": true,
+    "n_logged_cycles": 2,
+    "first_logged_utc": "2026-11-28T08:02:48Z",
+    "last_logged_utc": "2026-11-28T17:20:24Z",
+    "ok_rate_pct": 100.0,
+    "modes": {
+      "full_hybrid": 2
+    },
+    "ood_warnings": 0,
+    "requests_jsonl_count": 2,
+    "latency_ms": {
+      "p50": 22045.85,
+      "p95": 28551.095,
+      "max": 29273.9
+    }
+  },
+  "ablations_summary": {
+    "h_6h": {
+      "M1_Stage_Only": {
+        "rmse_all": 0.22836347869915985,
+        "rmse_ge29": 0.6814553617388979
+      },
+      "M2_Stage_Plus_Rain": {
+        "rmse_all": 0.16856578334597966,
+        "rmse_ge29": 0.4216006995161436
+      },
+      "M3_Stage_Rain_Upstream": {
+        "rmse_all": 0.14196908756059692,
+        "rmse_ge29": 0.3300965523984683
+      },
+      "M4_Stage_Rain_Upstream_Antecedent": {
+        "rmse_all": 0.14352379667561158,
+        "rmse_ge29": 0.29189400251130765
+      },
+      "M5_Full_Physics_Informed": {
+        "rmse_all": 0.1401290979396763,
+        "rmse_ge29": 0.3195535079053938
+      },
+      "M5b_Full_with_4h_Rain_Latency": {
+        "rmse_all": 0.16238091037837277,
+        "rmse_ge29": 0.3673309926831528
+      }
+    },
+    "h_12h": {
+      "M1_Stage_Only": {
+        "rmse_all": 0.5591418324238946,
+        "rmse_ge29": 2.0175728775533415
+      },
+      "M2_Stage_Plus_Rain": {
+        "rmse_all": 0.42969619202891596,
+        "rmse_ge29": 1.0027753211256774
+      },
+      "M3_Stage_Rain_Upstream": {
+        "rmse_all": 0.3694707174780817,
+        "rmse_ge29": 0.8538719197006123
+      },
+      "M4_Stage_Rain_Upstream_Antecedent": {
+        "rmse_all": 0.371662505030661,
+        "rmse_ge29": 0.8664398810883813
+      },
+      "M5_Full_Physics_Informed": {
+        "rmse_all": 0.3642151964826974,
+        "rmse_ge29": 0.8513249115837159
+      },
+      "M5b_Full_with_4h_Rain_Latency": {
+        "rmse_all": 0.41783084375625285,
+        "rmse_ge29": 1.134705531461202
+      }
+    },
+    "h_24h": {
+      "M1_Stage_Only": {
+        "rmse_all": 1.390205190102982,
+        "rmse_ge29": 7.59724539603845
+      },
+      "M2_Stage_Plus_Rain": {
+        "rmse_all": 1.1391657358396323,
+        "rmse_ge29": 5.094012634495408
+      },
+      "M3_Stage_Rain_Upstream": {
+        "rmse_all": 1.034215835076506,
+        "rmse_ge29": 4.445054306450537
+      },
+      "M4_Stage_Rain_Upstream_Antecedent": {
+        "rmse_all": 1.0279518235204725,
+        "rmse_ge29": 4.600096011863137
+      },
+      "M5_Full_Physics_Informed": {
+        "rmse_all": 1.0439649365972157,
+        "rmse_ge29": 4.468221340374642
+      },
+      "M5b_Full_with_4h_Rain_Latency": {
+        "rmse_all": 1.1334340588115897,
+        "rmse_ge29": 5.203373169220873
+      },
+      "M6_Full_Physics_Plus_Real_QPF": {
+        "rmse_all": 0.6939018547449562,
+        "rmse_ge29": 2.606678649174258
+      }
+    },
+    "era5_gridded_precip_soil": {
+      "valid_coverage_pct": 100.0,
+      "causality_max_abs_diff": 0.0,
+      "horizons": {
+        "h_6h": {
+          "all": {
+            "n": 18425,
+            "rmse_v8": 0.1282,
+            "rmse_with_era5": 0.1339,
+            "change_pct": 4.44,
+            "dm_p_value": 0.15
+          },
+          "obs_ge15": {
+            "n": 1329,
+            "rmse_v8": 0.3012,
+            "rmse_with_era5": 0.333,
+            "change_pct": 10.58,
+            "dm_p_value": 0.0302
+          },
+          "obs_ge29": {
+            "n": 142,
+            "rmse_v8": 0.3198,
+            "rmse_with_era5": 0.4041,
+            "change_pct": 26.37,
+            "dm_p_value": 0.1365
+          }
+        },
+        "h_12h": {
+          "all": {
+            "n": 18419,
+            "rmse_v8": 0.3435,
+            "rmse_with_era5": 0.3558,
+            "change_pct": 3.58,
+            "dm_p_value": 0.1444
+          },
+          "obs_ge15": {
+            "n": 1329,
+            "rmse_v8": 0.9111,
+            "rmse_with_era5": 0.9645,
+            "change_pct": 5.86,
+            "dm_p_value": 0.152
+          },
+          "obs_ge29": {
+            "n": 142,
+            "rmse_v8": 0.8135,
+            "rmse_with_era5": 0.9288,
+            "change_pct": 14.18,
+            "dm_p_value": 0.1762
+          }
+        },
+        "h_24h": {
+          "all": {
+            "n": 18407,
+            "rmse_v8": 0.6939,
+            "rmse_with_era5": 0.6773,
+            "change_pct": -2.4,
+            "dm_p_value": 0.3967
+          },
+          "obs_ge15": {
+            "n": 1329,
+            "rmse_v8": 1.9066,
+            "rmse_with_era5": 1.898,
+            "change_pct": -0.45,
+            "dm_p_value": 0.8223
+          },
+          "obs_ge29": {
+            "n": 142,
+            "rmse_v8": 2.6067,
+            "rmse_with_era5": 2.463,
+            "change_pct": -5.51,
+            "dm_p_value": 0.2196
+          },
+          "sym_aci_cov": {
+            "all": 0.8731,
+            "ge29": 0.669
+          }
+        }
+      }
+    }
+  }
+}

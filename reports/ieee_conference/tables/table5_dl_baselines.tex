@@ -1,0 +1,25 @@
+\begin{table}
+\caption{Head-to-Head Comparison of HydroAudit-Hybrid v8 vs. Deep Learning Baselines on the Exact Zero-Leakage Chronological Split.}
+\label{tab:dl_baselines}
+\begin{tabular}{llrrrrr}
+\toprule
+Horizon & Model & All RMSE (ft) & >=15ft RMSE (ft) & >=29ft RMSE (ft) & Train (s) & DM p vs v8 (>=15ft) \\
+\midrule
++6h & HydroAudit-Hybrid v8 & 0.127 & 0.299 & 0.311 & -- & -- \\
++6h & LSTM\_1Layer & 0.149 & 0.383 & 0.579 & 32.480 & 0.013 \\
++6h & GRU\_1Layer & 0.143 & 0.347 & 0.406 & 34.120 & 0.005 \\
++6h & CNN1D\_2Conv & 0.185 & 0.497 & 0.627 & 25.730 & 0.000 \\
++6h & PatchTST\_Lite & 0.182 & 0.505 & 0.658 & 52.520 & 0.000 \\
++12h & HydroAudit-Hybrid v8 & 0.344 & 0.911 & 0.814 & -- & -- \\
++12h & LSTM\_1Layer & 0.355 & 0.904 & 1.026 & 18.680 & 0.831 \\
++12h & GRU\_1Layer & 0.350 & 0.896 & 1.226 & 30.990 & 0.721 \\
++12h & CNN1D\_2Conv & 0.481 & 1.413 & 2.165 & 29.790 & 0.000 \\
++12h & PatchTST\_Lite & 0.451 & 1.333 & 2.003 & 43.350 & 0.003 \\
++24h & HydroAudit-Hybrid v8 & 0.694 & 1.907 & 2.607 & -- & -- \\
++24h & LSTM\_1Layer & 0.844 & 2.645 & 4.159 & 15.810 & 0.068 \\
++24h & GRU\_1Layer & 0.703 & 2.060 & 3.197 & 27.200 & 0.578 \\
++24h & CNN1D\_2Conv & 0.768 & 2.464 & 4.928 & 21.470 & 0.203 \\
++24h & PatchTST\_Lite & 0.878 & 2.758 & 4.632 & 24.700 & 0.044 \\
+\bottomrule
+\end{tabular}
+\end{table}

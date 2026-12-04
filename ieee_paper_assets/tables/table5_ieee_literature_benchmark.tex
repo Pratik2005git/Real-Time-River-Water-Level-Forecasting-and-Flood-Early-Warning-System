@@ -1,0 +1,39 @@
+\begin{table*}
+\caption{Comparison of HydroAudit-Hybrid against 27 flood-forecasting studies (2020--2026: 17 IEEE Open Access/Xplore and 10 frontier hydrology papers). Across the 25 original empirical/system papers, 92\% use deep neural architectures, 44\% integrate physics or remote sensing, 16\% quantify uncertainty, 4\% benchmark an official agency forecast, and 0\% ship hardened serving with abstention, drift monitoring, and CI gates.}
+\label{tab:ieee_lit_benchmark}
+\begin{tabular}{llllll}
+\toprule
+\# & Study / Venue & Year & Core Architecture & UQ & Operational Serving \\
+\midrule
+1 & Virtual-Station Altimetry (IEEE JSTARS) & 2026 & Satellite altimetry stage & No & Offline \\
+2 & Stefenon et al. (IEEE Access) & 2025 & NHITS multi-horizon & No & Offline \\
+3 & Water-Level ML Review (IEEE Access) & 2025 & Review (2011--2024) & Review & Flags gap \\
+4 & WaterDetectionNet (IEEE JSTARS) & 2024 & Sentinel-1 SAR CNN & Mask & Offline \\
+5 & GenAI + YOLO Response (IEEE Access) & 2024 & GenAI + YOLO detection & No & Offline \\
+6 & Bayesian DL Mountain Flood (IEEE Access) & 2024 & Bayesian LSTM & Yes & Offline \\
+7 & Sheng et al. (IEEE TNNLS) & 2024 & Dual-Attention Res-TCN & No & Offline \\
+8 & Flood Inundation Mapping (IEEE Xplore) & 2024 & Optimized CNN + NDWI & Mask & Offline \\
+9 & PINN Rainfall-Runoff (IEEE Xplore) & 2024 & Physics-Informed NN & No & Offline \\
+10 & IoT + AI Flood Risk (IEEE JIOT) & 2023 & IoT + DeepLabV3/ResNet & Mask & Prototype \\
+11 & VMD-FOS-QR-RBL (IEEE Access) & 2023 & VMD + QR Broad Learning & Yes & Offline \\
+12 & Le et al. (IEEE Access) & 2021 & FFNN/CNN/LSTM/GRU & No & Offline \\
+13 & Miau \& Hung (IEEE Access) & 2020 & Conv-GRU + anomaly & No & Offline \\
+14 & Multi-Res Flash Flood (IEEE Access) & 2020 & Gauge/radar MLP + trees & No & Offline \\
+15 & SMAP + DL Flow (IEEE Access) & 2020 & SMAP soil + DL & No & Offline \\
+16 & Fu et al. (IEEE Access) & 2020 & Adjusted-window LSTM & No & Offline \\
+17 & Big/Crowdsource Flood (IEEE Access) & 2020 & API + crowdsourced ML & No & Prototype API \\
+18 & DUALFloodGNN (IJCAI) & 2026 & Mass-conserving GNN & No & Offline \\
+19 & Feizi \& Sattari (WRM) & 2026 & PatchTST + LSTM stack & No & Offline \\
+20 & CNN-GRU-AR Drainage (EACFM) & 2026 & Seq2Seq CNN-GRU + QPF & No & Offline \\
+21 & Small Reservoir Transfer (Water) & 2026 & XGBoost + Transfer DL & No & Offline \\
+22 & Flood Digital Twin DA (Remote Sens.) & 2026 & Sentinel-1 + GloFAS DA & Yes & Offline \\
+23 & Li et al. (Hydrology) & 2025 & Dynamic Graph Transf. & No & Offline \\
+24 & Coastal Pacific NWM (AMS JHM) & 2025 & WRF-Hydro vs. CNRFC & No & Agency test \\
+25 & RNNs-Bayesian CI (PLOS ONE) & 2025 & RNN/LSTM + Bayesian CI & Yes & Offline \\
+26 & AIoT Flash Flood (PMC) & 2025 & YOLOv10 + LSTM + alert & No & Field app \\
+27 & Flood ML Mapping 2019--24 (Water) & 2025 & Mapping (IEEE/WoS/Sc.) & Review & Flags gap \\
+\midrule
+-- & \textbf{HydroAudit-Hybrid (This work)} & \textbf{2026} & \textbf{Muskingum + HistGBDT + Blend} & \textbf{CQR/ACI} & \textbf{Hardened API + CI} \\
+\bottomrule
+\end{tabular}
+\end{table*}

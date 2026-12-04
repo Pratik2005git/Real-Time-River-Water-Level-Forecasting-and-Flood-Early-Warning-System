@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Out-of-sample real CNRFC \texttt{RNOHD0RSA} QPF retraining ablation (4,660 issuances, 2018--2026; test period 2024-10-01 to 2026-11-07 UTC, $n=142$ flood hours $\ge 29$~ft). Horizon-selective promotion adopts QPF at $+24$~h only while keeping $+6$~h and $+12$~h gauge-only.}
+\label{tab:real_qpf_ablation}
+\begin{tabular}{llrrrrr}
+\toprule
+Horizon & Regime & No QPF (ft) & With QPF (ft) & $\Delta$ (\%) & DM $p$-value & Production \\
+\midrule
++6h  & All hours         & 0.140 & 0.160 & +14.2 & ---    & Gauge-only \\
++6h  & $\ge 15$~ft       & 0.361 & 0.367 & +1.5  & 0.7807 & Gauge-only \\
++6h  & $\ge 29$~ft       & 0.320 & 0.448 & +40.1 & 0.0388 & Gauge-only \\
+\midrule
++12h & All hours         & 0.364 & 0.350 & -4.0  & ---    & Gauge-only \\
++12h & $\ge 15$~ft       & 0.978 & 0.830 & -15.2 & 0.0460 & Gauge-only \\
++12h & $\ge 29$~ft       & 0.851 & 1.196 & +40.5 & 0.2076 & Gauge-only \\
+\midrule
++24h & All hours         & 1.044 & 0.694 & -33.5 & ---    & \textbf{Promoted} \\
++24h & $\ge 15$~ft       & 3.222 & 1.907 & -40.8 & 0.0002 & \textbf{Promoted} \\
++24h & $\ge 29$~ft       & 4.468 & 2.607 & -41.7 & 0.0158 & \textbf{Promoted} \\
+\bottomrule
+\end{tabular}
+\end{table}

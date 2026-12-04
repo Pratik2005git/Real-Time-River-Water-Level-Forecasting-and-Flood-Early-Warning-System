@@ -1,0 +1,12 @@
+{
+ "overall_status": "PASS",
+ "two_independent_refits_max_abs_diff": 0.0,
+ "refit_vs_saved_predictions_max_abs_diff_ft": 4.999182431708604e-05,
+ "environment": {
+  "python": "3.15.1",
+  "numpy": "2.5.4",
+  "pandas": "3.1.0",
+  "scikit_learn": "1.9.1",
+  "scipy": "1.18.1"
+ }
+}

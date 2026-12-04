@@ -1,0 +1,89 @@
+{
+  "source": "CNRFC RNOHD0RSA (1,072 issuances, 2024-10-01 .. 2026-11-07 UTC)",
+  "basins": [
+    "LAMC1",
+    "UKAC1",
+    "HOPC1",
+    "CDLC1",
+    "GEYC1",
+    "HEAC1",
+    "WSDC1",
+    "GUEC1"
+  ],
+  "n_tidy_rows": 12864,
+  "n_issuances": 1072,
+  "feature_coverage": {
+    "qpf_6h": {
+      "valid_pct": 82.31,
+      "mean": 0.79,
+      "max": 34.576
+    },
+    "qpf_12h": {
+      "valid_pct": 82.31,
+      "mean": 1.571,
+      "max": 62.643
+    },
+    "qpf_24h": {
+      "valid_pct": 82.31,
+      "mean": 3.116,
+      "max": 110.903
+    },
+    "qpf_age_h": {
+      "valid_pct": 82.31,
+      "mean": 8.344,
+      "max": 18.0
+    }
+  },
+  "verification_vs_observed_rain": {
+    "h_6h": {
+      "n_all": 15166,
+      "corr_all": 0.8874,
+      "rmse_all_mm": 1.421,
+      "bias_all_mm": 0.163,
+      "n_wet_ge2mm": 1446,
+      "corr_wet": 0.8103,
+      "rmse_wet_mm": 4.554
+    },
+    "h_12h": {
+      "n_all": 15161,
+      "corr_all": 0.9166,
+      "rmse_all_mm": 2.291,
+      "bias_all_mm": 0.324,
+      "n_wet_ge2mm": 2047,
+      "corr_wet": 0.8708,
+      "rmse_wet_mm": 6.212
+    },
+    "h_24h": {
+      "n_all": 15149,
+      "corr_all": 0.9348,
+      "rmse_all_mm": 3.675,
+      "bias_all_mm": 0.637,
+      "n_wet_ge2mm": 2768,
+      "corr_wet": 0.9053,
+      "rmse_wet_mm": 8.586
+    }
+  },
+  "correlation_with_hybrid_residuals": {
+    "h_6h": {
+      "corr_all": 0.0494,
+      "corr_ge15ft": 0.1342,
+      "n_ge15ft": 1262,
+      "corr_ge29ft": 0.1008,
+      "n_ge29ft": 140
+    },
+    "h_12h": {
+      "corr_all": 0.3254,
+      "corr_ge15ft": 0.3775,
+      "n_ge15ft": 1265,
+      "corr_ge29ft": 0.5799,
+      "n_ge29ft": 140
+    },
+    "h_24h": {
+      "corr_all": 0.5256,
+      "corr_ge15ft": 0.6774,
+      "n_ge15ft": 1282,
+      "corr_ge29ft": 0.787,
+      "n_ge29ft": 141
+    }
+  }
+}

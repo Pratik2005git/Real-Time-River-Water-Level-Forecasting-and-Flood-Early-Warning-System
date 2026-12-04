@@ -1,0 +1,196 @@
+{
+ "overall_status": "PASS",
+ "manifest": {
+  "manifest_generated_at_utc": "2026-11-10T12:58:12.014794+00:00",
+  "files": [
+   {
+    "filename": "usgs_11467000_guerneville_iv_15min.rdb",
+    "category": "OBSERVED_GAUGE_15MIN",
+    "expected_sha256": "ece6f86fda6f3a4f150f7e5f2afd2d1310e31c380f252d0f5c640d0790dd86de",
+    "actual_sha256": "ece6f86fda6f3a4f150f7e5f2afd2d1310e31c380f252d0f5c640d0790dd86de",
+    "size_bytes": 15055595,
+    "ok": true,
+    "status": "VERIFIED"
+   },
+   {
+    "filename": "usgs_11464000_healdsburg_iv_15min.rdb",
+    "category": "OBSERVED_GAUGE_15MIN",
+    "expected_sha256": "6a9e32685b48d69301388dea71b2b70ddd29a3738d08e84bc44975a7369df0a3",
+    "actual_sha256": "6a9e32685b48d69301388dea71b2b70ddd29a3738d08e84bc44975a7369df0a3",
+    "size_bytes": 15012642,
+    "ok": true,
+    "status": "VERIFIED"
+   },
+   {
+    "filename": "usgs_11462500_hopland_iv_15min.rdb",
+    "category": "OBSERVED_GAUGE_15MIN",
+    "expected_sha256": "c6d22ae52f4135682e7d9725f1d6b67d35f6de9c4fd5b00265fbd66e1a84419b",
+    "actual_sha256": "c6d22ae52f4135682e7d9725f1d6b67d35f6de9c4fd5b00265fbd66e1a84419b",
+    "size_bytes": 14952545,
+    "ok": true,
+    "status": "VERIFIED"
+   },
+   {
+    "filename": "usgs_11461500_calpella_iv_15min.rdb",
+    "category": "OBSERVED_GAUGE_15MIN",
+    "expected_sha256": "ee14e5cfb7c6edce605c67b987b93b4ac078311c1e6e709044c57aaf19199f9e",
+    "actual_sha256": "ee14e5cfb7c6edce605c67b987b93b4ac078311c1e6e709044c57aaf19199f9e",
+    "size_bytes": 15081390,
+    "ok": true,
+    "status": "VERIFIED"
+   },
+   {
+    "filename": "usgs_11465200_dry_creek_iv_15min.rdb",
+    "category": "OBSERVED_GAUGE_15MIN",
+    "expected_sha256": "5fcc347810c4e945ee51f5929f6486ec1b421d3ed4ba06d029f9cf2ff0bda5b1",
+    "actual_sha256": "5fcc347810c4e945ee51f5929f6486ec1b421d3ed4ba06d029f9cf2ff0bda5b1",
+    "size_bytes": 9084627,
+    "ok": true,
+    "status": "VERIFIED"
+   },
+   {
+    "filename": "usgs_11465750_laguna_santa_rosa_iv_15min.rdb",
+    "category": "OBSERVED_GAUGE_15MIN",
+    "expected_sha256": "5375afab325951dd0322d2486857eb4637d807d3ae14438867deb4945dc017ec",
+    "actual_sha256": "5375afab325951dd0322d2486857eb4637d807d3ae14438867deb4945dc017ec",
+    "size_bytes": 15432181,
+    "ok": true,
+    "status": "VERIFIED"
+   },
+   {
+    "filename": "usgs_russian_river_all_stations_daily_1980_2026.rdb",
+    "category": "OBSERVED_GAUGE_DAILY",
+    "expected_sha256": "909bf7a279462e99089878c8a6f9ec27da17eaea00f25596a55ce0d672cf0977",
+    "actual_sha256": "909bf7a279462e99089878c8a6f9ec27da17eaea00f25596a55ce0d672cf0977",
+    "size_bytes": 2976684,
+    "ok": true,
+    "status": "VERIFIED"
+   },
+   {
+    "filename": "usgs_russian_river_station_metadata.rdb",
+    "category": "STATION_METADATA",
+    "expected_sha256": "110e48082e18fdd1cb050dda0d2b5af39974cd92b6aa8d0c1a42ac24163026bb",
+    "actual_sha256": "110e48082e18fdd1cb050dda0d2b5af39974cd92b6aa8d0c1a42ac24163026bb",
+    "size_bytes": 4510,
+    "ok": true,
+    "status": "VERIFIED"
+   },
+   {
+    "filename": "iem_asos_sts_uki_hourly_precip_met_2015_2026.csv",
+    "category": "OBSERVED_METEOROLOGY_HOURLY",
+    "expected_sha256": "df8c0d4b9147757c954b16902fb1439495072c4f26fc3b1336c130507e6f9318",
+    "actual_sha256": "df8c0d4b9147757c954b16902fb1439495072c4f26fc3b1336c130507e6f9318",
+    "size_bytes": 16930704,
+    "ok": true,
+    "status": "VERIFIED"
+   }
+  ],
+  "n_ok": 9,
+  "n_total": 9,
+  "all_ok": true
+ },
+ "stations": {
+  "gue": {
+   "station": "Guerneville (Target GUEC1)",
+   "usgs_id": "11467000",
+   "rows": 310022,
+   "rows_in_file": 310022,
+   "duplicate_timestamps_removed": 0,
+   "first_utc": "2018-01-01 00:00:00",
+   "last_utc": "2026-11-07 23:45:00",
+   "last_valid_stage_utc": "2026-11-07 23:45:00",
+   "stage_missing_pct_vs_full_grid": 0.13500103103413208,
+   "approved_stage_pct": 99.48197224713084,
+   "monotonic_time": true,
+   "stage_min_ft": 0.79,
+   "stage_max_ft": 47.55,
+   "discharge_max_cfs": 72000.0,
+   "negative_discharge_rows": 0
+  },
+  "hea": {
+   "station": "Healdsburg (Middle HEAC1)",
+   "usgs_id": "11464000",
+   "rows": 309215,
+   "rows_in_file": 309215,
+   "duplicate_timestamps_removed": 0,
+   "first_utc": "2018-01-01 00:00:00",
+   "last_utc": "2026-11-07 23:45:00",
+   "last_valid_stage_utc": "2026-11-07 23:45:00",
+   "stage_missing_pct_vs_full_grid": 0.43464532426022995,
+   "approved_stage_pct": 99.40914897401485,
+   "monotonic_time": true,
+   "stage_min_ft": -0.78,
+   "stage_max_ft": 26.84,
+   "discharge_max_cfs": 67300.0,
+   "negative_discharge_rows": 0
+  },
+  "hop": {
+   "station": "Hopland (Upper HOPC1)",
+   "usgs_id": "11462500",
+   "rows": 309207,
+   "rows_in_file": 309207,
+   "duplicate_timestamps_removed": 0,
+   "first_utc": "2018-01-01 00:00:00",
+   "last_utc": "2026-11-07 23:45:00",
+   "last_valid_stage_utc": "2026-11-07 23:45:00",
+   "stage_missing_pct_vs_full_grid": 0.42497937931745833,
+   "approved_stage_pct": 94.39631056218003,
+   "monotonic_time": true,
+   "stage_min_ft": 0.17,
+   "stage_max_ft": 22.95,
+   "discharge_max_cfs": 22200.0,
+   "negative_discharge_rows": 0
+  },
+  "cal": {
+   "station": "Calpella (Headwaters)",
+   "usgs_id": "11461500",
+   "rows": 309668,
+   "rows_in_file": 309668,
+   "duplicate_timestamps_removed": 0,
+   "first_utc": "2018-01-01 00:00:00",
+   "last_utc": "2026-11-07 23:45:00",
+   "last_valid_stage_utc": "2026-11-07 23:45:00",
+   "stage_missing_pct_vs_full_grid": 0.26323590060830515,
+   "approved_stage_pct": 94.4088507692109,
+   "monotonic_time": true,
+   "stage_min_ft": 4.99,
+   "stage_max_ft": 21.55,
+   "discharge_max_cfs": 7740.0,
+   "negative_discharge_rows": 0
+  },
+  "lag": {
+   "station": "Laguna de Santa Rosa",
+   "usgs_id": "11465750",
+   "rows": 309531,
+   "rows_in_file": 309531,
+   "duplicate_timestamps_removed": 0,
+   "first_utc": "2018-01-01 00:00:00",
+   "last_utc": "2026-11-07 23:45:00",
+   "last_valid_stage_utc": "2026-11-07 23:45:00",
+   "stage_missing_pct_vs_full_grid": 0.32058717393546043,
+   "approved_stage_pct": 95.95161712397143,
+   "monotonic_time": true,
+   "stage_min_ft": 54.69,
+   "stage_max_ft": 75.2,
+   "discharge_max_cfs": 4670.0,
+   "negative_discharge_rows": 214
+  },
+  "dry": {
+   "station": "Dry Creek",
+   "usgs_id": "11465200",
+   "rows": 188183,
+   "rows_in_file": 188183,
+   "duplicate_timestamps_removed": 0,
+   "first_utc": "2018-01-01 00:00:00",
+   "last_utc": "2024-06-28 14:00:00",
+   "last_valid_stage_utc": "2022-10-01 07:45:00",
+   "stage_missing_pct_vs_full_grid": 46.557312609547374,
+   "approved_stage_pct": 88.15939803276598,
+   "monotonic_time": true,
+   "stage_min_ft": 0.27,
+   "stage_max_ft": 15.85,
+   "discharge_max_cfs": 8430.0,
+   "negative_discharge_rows": 0
+  }
+ }
+}

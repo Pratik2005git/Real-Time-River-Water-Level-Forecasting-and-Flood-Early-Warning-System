@@ -1,0 +1,122 @@
+{
+ "definition": "episode = hours with observed stage >= 29.0 ft separated by > 48 h; window = start-72h .. end+24h",
+ "events": [
+  {
+   "id": "EVT_TEST_2024_11_23",
+   "start": "2024-11-22 11:00:00",
+   "end": "2024-11-24 15:00:00",
+   "crest_time": "2024-11-23 14:00:00",
+   "observed_crest_ft": 37.26,
+   "hours_ge_29ft": 53,
+   "by_horizon": {
+    "h_6h": {
+     "window_hours": 149,
+     "rmse_hybrid_ft": 0.4908008618984571,
+     "rmse_persistence_ft": 2.6703762648685214,
+     "pss": 0.8162053533970344,
+     "forecast_at_crest_hour_hybrid_ft": 37.1153,
+     "forecast_at_crest_hour_persistence_ft": 36.75,
+     "hybrid_error_at_crest_hour_ft": -0.14470000000000027,
+     "persistence_error_at_crest_hour_ft": -0.509999999999998,
+     "minor_flood_32ft_first_crossing_utc": "2024-11-22 17:00:00",
+     "lead_time_hours_hybrid_point": 5.0,
+     "lead_time_hours_hybrid_upper90": 9.0,
+     "lead_time_hours_persistence": 0.0
+    },
+    "h_12h": {
+     "window_hours": 149,
+     "rmse_hybrid_ft": 1.2331001528313712,
+     "rmse_persistence_ft": 5.264391333039609,
+     "pss": 0.7657658644994024,
+     "forecast_at_crest_hour_hybrid_ft": 37.334,
+     "forecast_at_crest_hour_persistence_ft": 35.11,
+     "hybrid_error_at_crest_hour_ft": 0.07400000000000517,
+     "persistence_error_at_crest_hour_ft": -2.1499999999999986,
+     "minor_flood_32ft_first_crossing_utc": "2024-11-22 17:00:00",
+     "lead_time_hours_hybrid_point": 13.0,
+     "lead_time_hours_hybrid_upper90": 16.0,
+     "lead_time_hours_persistence": 0.0
+    }
+   }
+  },
+  {
+   "id": "EVT_TEST_2025_02_05",
+   "start": "2025-02-04 22:00:00",
+   "end": "2025-02-07 03:00:00",
+   "crest_time": "2025-02-05 16:00:00",
+   "observed_crest_ft": 38.74,
+   "hours_ge_29ft": 54,
+   "by_horizon": {
+    "h_6h": {
+     "window_hours": 150,
+     "rmse_hybrid_ft": 0.3752054066774626,
+     "rmse_persistence_ft": 2.022295560330718,
+     "pss": 0.8144655934387242,
+     "forecast_at_crest_hour_hybrid_ft": 39.3051,
+     "forecast_at_crest_hour_persistence_ft": 38.05,
+     "hybrid_error_at_crest_hour_ft": 0.565100000000001,
+     "persistence_error_at_crest_hour_ft": -0.6900000000000048,
+     "minor_flood_32ft_first_crossing_utc": "2025-02-05 02:00:00",
+     "lead_time_hours_hybrid_point": 5.0,
+     "lead_time_hours_hybrid_upper90": 7.0,
+     "lead_time_hours_persistence": 0.0
+    },
+    "h_12h": {
+     "window_hours": 150,
+     "rmse_hybrid_ft": 1.1793411245550063,
+     "rmse_persistence_ft": 3.9037514435902976,
+     "pss": 0.6978954368389907,
+     "forecast_at_crest_hour_hybrid_ft": 38.6463,
+     "forecast_at_crest_hour_persistence_ft": 34.39,
+     "hybrid_error_at_crest_hour_ft": -0.09370000000000545,
+     "persistence_error_at_crest_hour_ft": -4.350000000000001,
+     "minor_flood_32ft_first_crossing_utc": "2025-02-05 02:00:00",
+     "lead_time_hours_hybrid_point": 11.0,
+     "lead_time_hours_hybrid_upper90": 13.0,
+     "lead_time_hours_persistence": 0.0
+    }
+   }
+  },
+  {
+   "id": "EVT_TEST_2026_01_07",
+   "start": "2026-01-06 09:00:00",
+   "end": "2026-01-07 19:00:00",
+   "crest_time": "2026-01-07 00:00:00",
+   "observed_crest_ft": 32.78,
+   "hours_ge_29ft": 35,
+   "by_horizon": {
+    "h_6h": {
+     "window_hours": 131,
+     "rmse_hybrid_ft": 0.2777343607019192,
+     "rmse_persistence_ft": 1.6359218985071589,
+     "pss": 0.8302276160277808,
+     "forecast_at_crest_hour_hybrid_ft": 32.6012,
+     "forecast_at_crest_hour_persistence_ft": 32.14,
+     "hybrid_error_at_crest_hour_ft": -0.1788000000000025,
+     "persistence_error_at_crest_hour_ft": -0.6400000000000006,
+     "minor_flood_32ft_first_crossing_utc": "2026-01-06 18:00:00",
+     "lead_time_hours_hybrid_point": 6.0,
+     "lead_time_hours_hybrid_upper90": 7.0,
+     "lead_time_hours_persistence": 0.0
+    },
+    "h_12h": {
+     "window_hours": 131,
+     "rmse_hybrid_ft": 0.8731540828758395,
+     "rmse_persistence_ft": 3.152149636080793,
+     "pss": 0.7229972610178905,
+     "forecast_at_crest_hour_hybrid_ft": 33.1273,
+     "forecast_at_crest_hour_persistence_ft": 30.56,
+     "hybrid_error_at_crest_hour_ft": 0.34729999999999706,
+     "persistence_error_at_crest_hour_ft": -2.2200000000000024,
+     "minor_flood_32ft_first_crossing_utc": "2026-01-06 18:00:00",
+     "lead_time_hours_hybrid_point": 12.0,
+     "lead_time_hours_hybrid_upper90": 19.0,
+     "lead_time_hours_persistence": 0.0
+    }
+   }
+  }
+ ],
+ "n_episodes": 3,
+ "n_full_record_episodes": 10,
+ "caveat": "Few independent storms: treat per-event numbers as case studies, not statistically robust skill."
+}

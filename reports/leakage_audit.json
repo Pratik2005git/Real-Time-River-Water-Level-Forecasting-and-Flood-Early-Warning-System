@@ -1,0 +1,38 @@
+{
+ "overall_status": "PASS",
+ "future_perturbation_test": {
+  "timestamps_tested": 12,
+  "feature_vectors_compared": 24,
+  "max_abs_feature_difference": 0.0,
+  "method": "all rows after t replaced by random values; features at t must be unchanged"
+ },
+ "split_purge": {
+  "h_1h": {
+   "latest_train_target_utc": "2023-09-30 23:00:00",
+   "latest_calibration_target_utc": "2024-09-30 23:00:00",
+   "ok": true
+  },
+  "h_3h": {
+   "latest_train_target_utc": "2023-09-30 23:00:00",
+   "latest_calibration_target_utc": "2024-09-30 23:00:00",
+   "ok": true
+  },
+  "h_6h": {
+   "latest_train_target_utc": "2023-09-30 23:00:00",
+   "latest_calibration_target_utc": "2024-09-30 23:00:00",
+   "ok": true
+  },
+  "h_12h": {
+   "latest_train_target_utc": "2023-09-30 23:00:00",
+   "latest_calibration_target_utc": "2024-09-30 23:00:00",
+   "ok": true
+  },
+  "h_24h": {
+   "latest_train_target_utc": "2023-09-30 23:00:00",
+   "latest_calibration_target_utc": "2024-09-30 23:00:00",
+   "ok": true
+  }
+ },
+ "calibration_disjoint_from_test": true,
+ "suspicious_feature_names": []
+}

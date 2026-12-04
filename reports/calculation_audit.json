@@ -1,0 +1,76 @@
+{
+ "overall_status": "PASS",
+ "checks": [
+  {
+   "check": "pure-python vs numpy RMSE on 18425 real +6h predictions",
+   "passed": true,
+   "detail": {
+    "pure_python": 0.1273720879409279,
+    "numpy": 0.12737208794092794
+   }
+  },
+  {
+   "check": "pure-python vs numpy MAE on 18425 real +6h predictions",
+   "passed": true,
+   "detail": {
+    "pure_python": 0.04427101763907734,
+    "numpy": 0.04427101763907734
+   }
+  },
+  {
+   "check": "pure-python vs numpy KGE on 18425 real +6h predictions",
+   "passed": true,
+   "detail": {
+    "pure_python": 0.9993679938496198,
+    "numpy": 0.9993679938496196
+   }
+  },
+  {
+   "check": "pure-python vs numpy CSI@32ft on 18425 real +6h predictions",
+   "passed": true,
+   "detail": {
+    "pure_python": 0.96,
+    "numpy": 0.96
+   }
+  },
+  {
+   "check": "Diebold-Mariano antisymmetry",
+   "passed": true,
+   "detail": {
+    "dm_ab": -8.437433250241462,
+    "dm_ba": 8.437433250241462
+   }
+  },
+  {
+   "check": "fitted Muskingum coefficients non-negative and sum to 1",
+   "passed": true,
+   "detail": {
+    "c1_c2_c3": [
+     0.030303030303030304,
+     0.030303030303030304,
+     0.9393939393939394
+    ],
+    "K_h": 16,
+    "x": 0.0
+   }
+  },
+  {
+   "check": "previous parameters (K=6.12h, x=0.217, dt=1h) are rejected as unstable",
+   "passed": true,
+   "detail": {}
+  },
+  {
+   "check": "routing conserves volume (steady-state start)",
+   "passed": true,
+   "detail": {
+    "inflow_sum": 1400000.0,
+    "outflow_sum": 1395483.8890386897
+   }
+  },
+  {
+   "check": "rating curve is monotonic non-decreasing",
+   "passed": true,
+   "detail": {}
+  }
+ ]
+}

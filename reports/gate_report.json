@@ -1,0 +1,82 @@
+{
+ "generated_at_utc": "2026-11-30T04:26:49+00:00",
+ "counts": {
+  "PASS": 11,
+  "WARN": 1,
+  "FAIL": 0
+ },
+ "gates": [
+  {
+   "gate": 1,
+   "name": "Dataset authenticity (SHA-256 vs manifest)",
+   "status": "PASS",
+   "evidence": "9/9 files match manifest hashes; timestamps monotonic"
+  },
+  {
+   "gate": 2,
+   "name": "Dataset suitability",
+   "status": "PASS",
+   "evidence": "record 8.8 y; stage missing %: gue 0.14, hea 0.43, hop 0.42, cal 0.26; 10 flood episodes >=29 ft"
+  },
+  {
+   "gate": 3,
+   "name": "Hydrological validity (routing + rating)",
+   "status": "PASS",
+   "evidence": "physical model beats persistence at +3/+6/+12h overall: True; stable non-negative Muskingum coefficients, monotonic rating, volume conserved: True"
+  },
+  {
+   "gate": 4,
+   "name": "Data engineering / quarantine",
+   "status": "PASS",
+   "evidence": "Dry Creek stage ends 2022-10-01 and Dry Creek / Laguna are not model inputs; gaps handled by forward-fill <= 6 h (causal); targets never filled"
+  },
+  {
+   "gate": 5,
+   "name": "Leakage prevention",
+   "status": "PASS",
+   "evidence": "max feature change under future-data perturbation = 0.00e+00; purged splits OK; calibration disjoint from test"
+  },
+  {
+   "gate": 6,
+   "name": "Model validity vs persistence",
+   "status": "PASS",
+   "evidence": "hybrid RMSE < persistence at +3..+24h overall and >=29 ft: True; Diebold-Mariano (HAC) p<0.05 in >=15 ft regime at +3/+6/+12/+24h: [True, True, True, True]"
+  },
+  {
+   "gate": 7,
+   "name": "Flood-episode evaluation (out-of-sample)",
+   "status": "PASS",
+   "evidence": "3 test episodes >=29 ft; hybrid beats persistence (+6h window RMSE) in 3/3"
+  },
+  {
+   "gate": 8,
+   "name": "Uncertainty calibration (90% conformal / ACI)",
+   "status": "PASS",
+   "evidence": "overall coverage +1h 0.898, +3h 0.895, +6h 0.889, +12h 0.876, +24h 0.875; flood-regime (>=29 ft) coverage +1h 0.915, +3h 0.930, +6h 0.944, +12h 0.901, +24h 0.859"
+  },
+  {
+   "gate": 9,
+   "name": "Calculation audit (independent re-implementation)",
+   "status": "PASS",
+   "evidence": "9/9 checks passed"
+  },
+  {
+   "gate": 10,
+   "name": "Operational safety (API tests incl. abstention)",
+   "status": "PASS",
+   "evidence": "9/9 API tests passed; full suite 77/77"
+  },
+  {
+   "gate": 11,
+   "name": "Reproducibility",
+   "status": "PASS",
+   "evidence": "two independent refits differ by 0.0e+00 ft; saved predictions reproduced within 5.0e-05 ft"
+  },
+  {
+   "gate": 12,
+   "name": "Strength of evidence / disclosure",
+   "status": "WARN",
+   "evidence": "test flood evidence = 142 hours in 3 episodes; rolling-origin (WY2021+) pools 374 flood hours; hybrid vs HistGBDT difference at +6h is small (0.127 vs 0.144 ft overall)"
+  }
+ ]
+}

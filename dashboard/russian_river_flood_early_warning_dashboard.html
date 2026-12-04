@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HydroAudit-Hybrid · Russian River Flood Early-Warning Platform</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="/static/css/hydroaudit.css" />
+</head>
+<body class="min-h-screen antialiased theme-dark">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm hidden lg:hidden"></div>
+
+  <div class="min-h-screen flex">
+    <!-- Fixed Left Navigation Sidebar -->
+    <aside id="appSidebar" class="fixed inset-y-0 left-0 z-50 w-64 shrink-0 flex flex-col transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-transform duration-200">
+      <!-- Brand Header -->
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="waves" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-bold tracking-tight text-slate-900 truncate">HydroAudit-Hybrid</div>
+            <div class="text-[11px] text-slate-500 truncate">Flood Intelligence Platform</div>
+          </div>
+        </div>
+        <button id="sidebarCloseBtn" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100" aria-label="Close navigation">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Grouped Vertical Navigation -->
+      <nav id="mainNav" class="flex-1 overflow-y-auto px-3 py-4 space-y-5" aria-label="Dashboard views">
+        <div class="space-y-1">
+          <div class="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Public Flood Portal</div>
+          <button data-tab="tab-overview" data-title="Russian River Flood Forecast" data-sub="Interactive basin map, 6 river gauges, and next 1 to 24 hour water-level forecast" class="nav-btn active inline-flex items-center gap-2.5 font-medium transition">
+            <i data-lucide="activity" class="w-4 h-4 shrink-0"></i><span>Forecast</span>
+          </button>
+          <button data-tab="tab-alerts" data-title="Alerts &amp; Early-Warning Center" data-sub="Live river threshold status and verified flood-warning alerts" class="nav-btn inline-flex items-center justify-between gap-2 font-medium transition">
+            <span class="inline-flex items-center gap-2.5"><i data-lucide="bell-ring" class="w-4 h-4 shrink-0"></i><span>Alerts &amp; Warnings</span></span>
+            <span id="navAlertDot" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400">--</span>
+          </button>
+        </div>
+
+        <div class="space-y-1">
+          <div class="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Interactive Simulator</div>
+          <button data-tab="tab-simulator" data-title="3D Basin Wave Simulator &amp; Data Converter" data-sub="Upload CSV/JSON/RDB river telemetry, simulate in 2D &amp; 3D basin terrain, and compare Projected vs. Observed" class="nav-btn inline-flex items-center gap-2.5 font-medium transition">
+            <i data-lucide="waves" class="w-4 h-4 shrink-0"></i><span>Wave Simulator</span>
+          </button>
+        </div>
+
+        <div class="space-y-1">
+          <div class="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Technical &amp; Research</div>
+          <button data-tab="tab-engine" data-title="How the Flood Forecast Engine Works" data-sub="End-to-end physics + hybrid ML pipeline, conformal uncertainty, agency blending, and live safety guards" class="nav-btn inline-flex items-center gap-2.5 font-medium transition">
+            <i data-lucide="cpu" class="w-4 h-4 shrink-0"></i><span>How Engine Works</span>
+          </button>
+          <button data-tab="tab-hydrology" data-title="Database, Physics &amp; TreeSHAP" data-sub="Agency datasets, river parameters, TreeSHAP attribution, Muskingum routing, and CNRFC QPF" class="nav-btn inline-flex items-center gap-2.5 font-medium transition">
+            <i data-lucide="database" class="w-4 h-4 shrink-0"></i><span>Database &amp; Physics</span>
+          </button>
+          <button data-tab="tab-benchmarks" data-title="Model Performance &amp; Benchmarking" data-sub="Plain-English accuracy takeaways, multi-horizon benchmarks, and causal CNRFC RIOC1 blend" class="nav-btn inline-flex items-center gap-2.5 font-medium transition">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i><span>Model Performance</span>
+          </button>
+          <button data-tab="tab-forecast" data-title="Historical Storm Replay" data-sub="Target-aligned +6h, +12h, and +24h storm hydrographs with 90% intervals &amp; CSV export" class="nav-btn inline-flex items-center gap-2.5 font-medium transition">
+            <i data-lucide="line-chart" class="w-4 h-4 shrink-0"></i><span>Storm Replay</span>
+          </button>
+          <button data-tab="tab-audit" data-title="Scientific Audit &amp; Scorecard" data-sub="Post-audit deployment gate, scorecard breakdown, 12 audit gates, and 77/77 pytest suite" class="nav-btn inline-flex items-center gap-2.5 font-medium transition">
+            <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i><span>Audit &amp; Scorecard</span>
+          </button>
+          <button data-tab="tab-terminology" data-title="Project Terminologies &amp; Glossary" data-sub="Searchable hydrology, ML, conformal uncertainty, audit, and operational agency definitions" class="nav-btn inline-flex items-center gap-2.5 font-medium transition">
+            <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i><span>Terminologies</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Bottom Station Info Card -->
+      <div class="p-3.5 border-t border-slate-200 space-y-2 text-[11px]">
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-900">Russian River, CA</span>
+            <span class="font-mono-num text-[10px] text-sky-700 font-semibold">RIOC1</span>
+          </div>
+          <div class="font-mono-num text-[10px] text-slate-500">USGS 11467000 · Hacienda Br.</div>
+          <div class="flex items-center justify-between pt-1 border-t border-slate-200 text-[10px]">
+            <span class="text-amber-700 font-semibold">31 ft Action</span>
+            <span class="text-rose-700 font-semibold">34 ft Flood</span>
+          </div>
+        </div>
+        <div id="hdrTestPeriod" class="px-2 text-[10px] text-slate-500 font-mono-num text-center">Test: 2024-10 to 2026-11</div>
+      </div>
+    </aside>
+
+    <!-- Main Right-Side Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Slim Sticky Top Bar -->
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <button id="sidebarOpenBtn" class="lg:hidden p-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Open navigation">
+              <i data-lucide="menu" class="w-4 h-4"></i>
+            </button>
+            <div class="min-w-0">
+              <h1 id="activePageTitle" class="text-sm sm:text-base font-bold tracking-tight text-slate-900 truncate">Russian River Flood Forecast</h1>
+              <p id="activePageSub" class="hidden sm:block text-[11px] text-slate-500 truncate">Interactive basin map, 6 river gauges, and next 1 to 24 hour water-level forecast</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-xs shrink-0">
+            <span id="sseStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-600 font-semibold" title="Real-time Server-Sent Events connection">
+              <span id="sseStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span><span id="sseStatusText">Connecting SSE</span>
+            </span>
+            <button id="enableNotifyBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-semibold hover:bg-slate-200 transition" title="Enable Desktop Flood Alerts (31 ft / 34 ft)">
+              <i data-lucide="bell" class="w-3.5 h-3.5"></i><span id="notifyBtnText">Alerts</span>
+            </button>
+            <button id="pwaInstallBtn" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-600 text-white font-semibold hover:bg-sky-700 transition shadow-sm" title="Install HydroAudit-Hybrid as an Offline-Ready App">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Install App</span>
+            </button>
+            <button id="themeToggleBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-semibold hover:bg-slate-200 transition" title="Switch Dark / Light Theme">
+              <i data-lucide="sun" class="w-3.5 h-3.5"></i><span id="themeToggleLbl">Light</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: OVERVIEW & INTERACTIVE RIVER SIMULATOR             -->
+    <!-- ========================================================= -->
+    <section id="tab-overview" class="tab-panel active space-y-5">
+      <!-- Interactive Basin GIS Map (Inside Tab 1 Forecast) -->
+      <div class="space-y-4">
+
+      <div class="card p-4 sm:p-5 space-y-4">
+        <!-- Basemap Toggle (Topo / Satellite Only) -->
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-semibold text-slate-700">Russian River Watershed Map <span class="font-mono-num text-slate-500 font-normal">(HUC 18010110)</span></div>
+          <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-white">
+            <button id="gisLayerTopo" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-900 text-white transition">Topo</button>
+            <button id="gisLayerSat" class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">Satellite</button>
+          </div>
+        </div>
+
+        <!-- Full-Width Interactive Basin Map -->
+        <div class="flex flex-col gap-2">
+          <div id="basinMap" class="w-full rounded-xl overflow-hidden border border-slate-200" style="height: 460px;"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-600 inline-block"></span> Forecast Location (Hacienda Bridge)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-600 inline-block"></span> Active Upstream Gauge</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> Excluded / Offline Gauge</span>
+            </div>
+            <button id="gisResetViewBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition">Reset Basin View</button>
+          </div>
+        </div>
+
+        <!-- Clickable Upstream Wave-Corridor Station Strip -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Click Any Gauge to Zoom &amp; Inspect Wave Travel Lag</h3>
+            <span class="text-[11px] text-slate-500">North &rarr; South Mainstem Propagation</span>
+          </div>
+          <div id="gisStationCards" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+        </div>
+
+        <!-- Official NWS / USGS / IEM Forecast & Telemetry Sources Used by Platform -->
+        <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-semibold text-slate-700 mr-1">Official Forecast &amp; Telemetry Sources Used:</span>
+          <a href="https://www.cnrfc.noaa.gov/graphicalRVF.php?id=RIOC1" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold transition">NWS CNRFC RIOC1 Forecast &nearr;</a>
+          <a href="https://www.cnrfc.noaa.gov/graphicalRVF.php?id=GUEC1" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-medium transition">NWS CNRFC GUEC1 (Downstream) &nearr;</a>
+          <a href="https://waterdata.usgs.gov/monitoring-location/11467000/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-medium transition">USGS 11467000 (Hacienda Bridge) &nearr;</a>
+          <a href="https://waterdata.usgs.gov/monitoring-location/11464000/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-medium transition">USGS 11464000 (Healdsburg) &nearr;</a>
+          <a href="https://www.cnrfc.noaa.gov/rfc_guidance.php" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-medium transition">CNRFC RNOHD0RSA QPF &nearr;</a>
+          <a href="https://mesonet.agron.iastate.edu/request/download.phtml?network=CA_ASOS" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-medium transition">IEM ASOS Rain (KSTS / KUKI) &nearr;</a>
+        </div>
+      </div>
+      </div>
+
+      <!-- Basin Monitoring Network Table -->
+      <div class="card overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Basin Monitoring Network (6 USGS Gauges)</h3>
+            <p class="text-xs text-slate-500">Live river gauge network along the Russian River corridor and sensor health status.</p>
+          </div>
+          <span id="quarantineBanner" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium"></span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider text-[11px]">
+              <tr>
+                <th class="px-4 py-2.5">USGS ID</th>
+                <th class="px-4 py-2.5">Station</th>
+                <th class="px-4 py-2.5 text-right">Drainage (sq mi)</th>
+                <th class="px-4 py-2.5 text-right">Missing %</th>
+                <th class="px-4 py-2.5 text-right">Max Stage (ft)</th>
+                <th class="px-4 py-2.5 text-right">Max Flow (cfs)</th>
+                <th class="px-4 py-2.5">Status</th>
+              </tr>
+            </thead>
+            <tbody id="stationStatusTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Live Shadow Telemetry Card (auto-shown when served by FastAPI /shadow/latest) -->
+      <div id="liveShadowCard" class="card p-4 border-emerald-200 bg-gradient-to-r from-emerald-50/70 via-white to-sky-50/60 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <h2 class="text-sm font-bold text-slate-900">Live Russian River Now</h2>
+            <span id="liveShadowStatus" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 text-slate-700">Connecting...</span>
+            <span id="liveShadowTs" class="font-mono-num text-xs text-slate-500">--</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="liveShadowCount" class="font-mono-num text-slate-500"></span>
+            <button id="liveShadowRefreshBtn" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium transition">Refresh</button>
+            <button id="sitrepOpenBtn1" type="button" class="sitrep-open-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold transition"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Daily Report</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+            <div class="text-[10px] font-medium text-slate-500">Current River Level</div>
+            <div id="liveObsStage" class="font-mono-num text-lg font-bold text-slate-900 mt-0.5">-- ft</div>
+            <div id="liveQpf24" class="font-mono-num text-[10px] text-slate-500 mt-0.5">24h Forecast Rain: --</div>
+            <div id="liveTrend" class="font-mono-num text-[10px] font-semibold text-emerald-700 mt-0.5">Trend: --</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+            <div class="text-[10px] font-medium text-slate-500">In 1 Hour</div>
+            <div id="liveH1" class="font-mono-num text-sm font-bold text-sky-700 mt-0.5">-- ft</div>
+            <div id="liveH1Ci" class="font-mono-num text-[10px] text-slate-500 mt-0.5">--</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+            <div class="text-[10px] font-medium text-slate-500">In 3 Hours</div>
+            <div id="liveH3" class="font-mono-num text-sm font-bold text-sky-700 mt-0.5">-- ft</div>
+            <div id="liveH3Ci" class="font-mono-num text-[10px] text-slate-500 mt-0.5">--</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+            <div class="text-[10px] font-medium text-slate-500">In 6 Hours</div>
+            <div id="liveH6" class="font-mono-num text-sm font-bold text-sky-700 mt-0.5">-- ft</div>
+            <div id="liveH6Ci" class="font-mono-num text-[10px] text-slate-500 mt-0.5">--</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+            <div class="text-[10px] font-medium text-slate-500">In 12 Hours</div>
+            <div id="liveH12" class="font-mono-num text-sm font-bold text-indigo-700 mt-0.5">-- ft</div>
+            <div id="liveH12Ci" class="font-mono-num text-[10px] text-slate-500 mt-0.5">--</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+            <div class="text-[10px] font-medium text-slate-500">In 24 Hours</div>
+            <div id="liveH24" class="font-mono-num text-sm font-bold text-teal-700 mt-0.5">-- ft</div>
+            <div id="liveH24Ci" class="font-mono-num text-[10px] text-slate-500 mt-0.5">--</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: WAVE SIMULATOR (2D / 3D BASIN TERRAIN + UPLOAD)    -->
+    <!-- ========================================================= -->
+    <section id="tab-simulator" class="tab-panel space-y-5">
+      <!-- Data Upload & Auto-Converter (Any CSV / JSON / TSV / USGS RDB -> Simulator JSON & CSV) -->
+      <div class="card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Upload River Telemetry &amp; Convert to Simulator JSON / CSV</h2>
+            <p class="text-xs text-slate-500">Drop any <span class="font-mono-num">.csv</span>, <span class="font-mono-num">.json</span>, <span class="font-mono-num">.tsv</span>, or USGS <span class="font-mono-num">.rdb</span> file with stage/rain columns—auto-converts to standardized simulator format and loads it below.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <label for="simUploadInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Data File
+            </label>
+            <input id="simUploadInput" type="file" accept=".csv,.json,.tsv,.txt,.rdb" class="hidden" />
+            <button id="simDlJsonBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition">
+              <i data-lucide="file-json" class="w-3.5 h-3.5"></i> Export Sim JSON
+            </button>
+            <button id="simDlCsvBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition">
+              <i data-lucide="table" class="w-3.5 h-3.5"></i> Export Sim CSV
+            </button>
+          </div>
+        </div>
+        <div id="simUploadDropzone" class="px-4 py-2.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+          <span id="simUploadStatus">Drag &amp; drop a file here or click <strong>Upload Data File</strong>. Supported columns: <span class="font-mono-num">timestamp/datetime, stage/obs_gue_h, healdsburg, hopland, calpella, rain/precip_6h_mm, pred</span>.</span>
+          <span id="simUploadMeta" class="font-mono-num text-[11px] text-slate-500">Ready</span>
+        </div>
+        <!-- Full-Resolution Date Window Selector (populated on file upload) -->
+        <div id="simWindowBar" class="hidden pt-2.5 border-t border-slate-200 space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-semibold text-slate-700">Simulation Time Window (Full Resolution): <span id="simWinFileSpan" class="font-mono-num font-normal text-slate-500">--</span></span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-win="peak" class="sim-win-btn px-2.5 py-1 rounded-lg bg-sky-600 text-white font-semibold transition">Peak Storm (&plusmn;72h)</button>
+              <button type="button" data-win="7d" class="sim-win-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-semibold transition">Last 7 Days</button>
+              <button type="button" data-win="30d" class="sim-win-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-semibold transition">Last 30 Days</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="text-slate-500">Start: <input id="simWinStart" type="date" class="ml-1 px-2 py-1 rounded-lg border border-slate-300 bg-white text-slate-800 font-mono-num text-xs" /></label>
+            <label class="text-slate-500">End: <input id="simWinEnd" type="date" class="ml-1 px-2 py-1 rounded-lg border border-slate-300 bg-white text-slate-800 font-mono-num text-xs" /></label>
+            <button id="simWinApplyBtn" type="button" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">Apply Custom Range</button>
+            <span id="simWinActiveMeta" class="font-mono-num text-[11px] text-slate-500 ml-auto">--</span>
+          </div>
+        </div>
+        <div id="savedSimsRow" class="hidden pt-2 border-t border-slate-200 flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-semibold text-slate-600">Saved in <span class="font-mono-num">data/simulations/</span>:</span>
+          <div id="savedSimsChips" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Step 4: What-If Scenario Builder (Hypothetical Stress-Testing, Clearly Separated from Official Forecasts) -->
+      <div id="whatIfScenarioCard" class="card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">What-If Scenario Builder</h2>
+              <span id="whatIfBadge" class="font-mono-num text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 font-semibold">Baseline (Verified Model)</span>
+            </div>
+            <p class="text-xs text-slate-500">Stress-test heavier rainfall, upstream surges, or an upstream gauge outage without modifying verified baseline data.</p>
+          </div>
+          <button id="whatIfResetBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition">Reset Baseline</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="wiRainSlider" class="font-semibold text-slate-700">Basin Rainfall Multiplier</label>
+              <span id="wiRainVal" class="font-mono-num font-bold text-sky-700">1.00&times; (Baseline)</span>
+            </div>
+            <input id="wiRainSlider" type="range" min="0.5" max="2.0" step="0.1" value="1.0" class="w-full cursor-pointer" />
+            <div class="flex justify-between font-mono-num text-[10px] text-slate-400"><span>-50% (0.5&times;)</span><span>1.0&times;</span><span>+100% (2.0&times;)</span></div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="wiSurgeSlider" class="font-semibold text-slate-700">Upstream Wave Surge</label>
+              <span id="wiSurgeVal" class="font-mono-num font-bold text-indigo-700">+0.0 ft</span>
+            </div>
+            <input id="wiSurgeSlider" type="range" min="-2.0" max="6.0" step="0.5" value="0.0" class="w-full cursor-pointer" />
+            <div class="flex justify-between font-mono-num text-[10px] text-slate-400"><span>-2.0 ft</span><span>0.0 ft</span><span>+6.0 ft</span></div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-700">Upstream Gauge Outage</span>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="wiOutageToggle" type="checkbox" class="rounded border-slate-300 text-amber-600 focus:ring-amber-500 cursor-pointer" />
+                <span id="wiOutageLbl" class="font-mono-num text-[11px] font-semibold text-emerald-700">All Online</span>
+              </label>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-snug">Simulates Healdsburg / Hopland telemetry loss, switching to local Stage-Rain Fallback with wider 90% uncertainty bands (+45%).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- River Simulator Card -->
+      <div class="card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-base font-bold text-slate-900">Russian River Storm-Wave Simulator</h2>
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-slate-100 text-slate-600">Verified Test Replay · Stylized Visualizer</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Step through held-out flood storms to see river stage rise against official RIOC1 thresholds (31 ft Action / 34 ft Flood).</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div id="simHorizonBtns" class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50" aria-label="Simulator forecast horizon">
+              <button data-sim-h="6" class="sim-h-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-sky-600 text-white shadow-sm transition">+6h</button>
+              <button data-sim-h="12" class="sim-h-btn px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">+12h</button>
+              <button data-sim-h="24" class="sim-h-btn px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">+24h</button>
+            </div>
+            <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
+              <button id="simView2dBtn" class="px-3 py-1 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition">2D Cross-Section</button>
+              <button id="simView3dBtn" class="px-3 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">3D Valley</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Playback Controls -->
+        <div class="flex flex-col lg:flex-row lg:items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center gap-2 flex-wrap">
+            <label for="simEventSelect" class="text-xs font-semibold text-slate-600">Storm:</label>
+            <select id="simEventSelect" class="text-xs font-medium bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="simStepBack" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-100" title="Step back 2h">−2h</button>
+            <button id="simPlayBtn" class="px-3.5 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700 inline-flex items-center gap-1">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i> <span>Play</span>
+            </button>
+            <button id="simStepFwd" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-100" title="Step forward 2h">+2h</button>
+            <select id="simSpeed" class="text-xs font-medium bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-slate-700">
+              <option value="450">1x</option>
+              <option value="220" selected>2x</option>
+              <option value="100">4x</option>
+            </select>
+          </div>
+          <div class="flex-1 flex items-center gap-2.5 min-w-[200px]">
+            <input id="simTimeSlider" type="range" min="0" max="10" value="0" class="w-full cursor-pointer" />
+            <span id="simTimestampLbl" class="font-mono-num text-xs font-semibold text-slate-700 whitespace-nowrap">--</span>
+          </div>
+        </div>
+
+        <!-- Main Simulator Viewport + Live Readout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="lg:col-span-8 flex flex-col gap-2">
+            <!-- 2D Canvas -->
+            <div id="sim2dWrap" class="relative w-full h-[320px] sm:h-[360px] rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
+              <canvas id="riverSimCanvas" class="w-full h-full block"></canvas>
+            </div>
+            <!-- 3D Holder -->
+            <div id="sim3dWrap" class="hidden space-y-2">
+              <div id="river3dCanvasHolder" class="relative w-full h-[320px] sm:h-[360px] rounded-xl overflow-hidden border border-slate-200 bg-slate-900"></div>
+              <div class="flex flex-wrap items-center gap-4 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="r3dAutoOrbit" type="checkbox" checked class="rounded text-sky-600" /> Auto Orbit</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="r3dForecast" type="checkbox" checked class="rounded text-sky-600" /> <span id="r3dForecastLbl">Show +6h Forecast Plane</span></label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="r3dStructures" type="checkbox" checked class="rounded text-sky-600" /> Stylized Structures</label>
+                <label class="inline-flex items-center gap-2">Vertical Scale <input id="r3dExag" type="range" min="1" max="3" step="0.25" value="1.75" class="w-24" /></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right-side Readout Panel -->
+          <div class="lg:col-span-4 flex flex-col justify-between gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="space-y-3">
+              <div id="simAlertBanner" class="px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-between border">
+                <span>Status</span><span>NORMAL</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-3 rounded-lg bg-white border border-slate-200">
+                  <div class="text-[11px] font-medium text-slate-500">Observed Guerneville</div>
+                  <div id="roObs" class="font-mono-num text-xl font-bold text-slate-900 mt-0.5">-- ft</div>
+                </div>
+                <div class="p-3 rounded-lg bg-white border border-slate-200">
+                  <div id="roPredLbl" class="text-[11px] font-medium text-slate-500">Causal +6h Forecast</div>
+                  <div id="roPred6" class="font-mono-num text-xl font-bold text-sky-700 mt-0.5">-- ft</div>
+                  <div id="roBand6" class="font-mono-num text-[11px] text-slate-500 mt-0.5">90% CI: --</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="p-2 rounded-lg bg-white border border-slate-200">
+                  <div class="text-[10px] font-medium text-slate-500">+6h Hetero</div>
+                  <div id="roMini6" class="font-mono-num text-xs font-semibold text-sky-700 mt-0.5">--</div>
+                </div>
+                <div class="p-2 rounded-lg bg-white border border-slate-200">
+                  <div class="text-[10px] font-medium text-slate-500">+12h Tree</div>
+                  <div id="roMini12" class="font-mono-num text-xs font-semibold text-indigo-700 mt-0.5">--</div>
+                </div>
+                <div class="p-2 rounded-lg bg-white border border-slate-200">
+                  <div class="text-[10px] font-medium text-slate-500">+24h QPF</div>
+                  <div id="roMini24" class="font-mono-num text-xs font-semibold text-teal-700 mt-0.5">--</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="p-2 rounded-lg bg-white border border-slate-200">
+                  <div class="text-[10px] font-medium text-slate-500">Healdsburg</div>
+                  <div id="roHea" class="font-mono-num text-sm font-semibold text-slate-800 mt-0.5">--</div>
+                </div>
+                <div class="p-2 rounded-lg bg-white border border-slate-200">
+                  <div class="text-[10px] font-medium text-slate-500">Hopland</div>
+                  <div id="roHop" class="font-mono-num text-sm font-semibold text-slate-800 mt-0.5">--</div>
+                </div>
+                <div class="p-2 rounded-lg bg-white border border-slate-200">
+                  <div class="text-[10px] font-medium text-slate-500">6h Basin Rain</div>
+                  <div id="roRain" class="font-mono-num text-sm font-semibold text-sky-700 mt-0.5">--</div>
+                </div>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-200 space-y-1 text-[11px] text-slate-500">
+              <div class="flex justify-between"><span>CNRFC RIOC1 Action / Flood</span><span class="font-mono-num font-semibold text-slate-700">31.0 / 34.0 ft</span></div>
+              <div class="flex justify-between"><span>Evaluation High-Water Regime</span><span class="font-mono-num font-semibold text-slate-700">&ge; 29.0 ft (n=142h)</span></div>
+              <div id="roMetaLine" class="text-[11px] text-slate-500 pt-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projected vs. Observed Stage Graph (Synced to Simulator & Uploaded Data) -->
+      <div class="card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Projected vs. Observed River Stage</h3>
+            <p id="ovHydroSub" class="text-xs text-slate-500">Live comparison of observed stage, projected forecast (+6h/+12h/+24h), 90% uncertainty band, and 6h rainfall synced with the simulator timeline.</p>
+          </div>
+          <span id="ovHydroBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200 font-mono-num">+6h Projected</span>
+        </div>
+        <div class="relative h-72">
+          <canvas id="overviewMiniHydroChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: FLOOD REPLAY & CONFORMAL FORECAST                  -->
+    <!-- ========================================================= -->
+    <section id="tab-forecast" class="tab-panel space-y-5">
+      <div class="flex items-start gap-3 px-4 py-3 rounded-xl bg-sky-50/80 border border-sky-200 text-xs sm:text-sm text-sky-950">
+        <i data-lucide="info" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
+        <p>
+          <strong>How to read this chart:</strong> Forecasts are <strong>target-aligned</strong>—the dot plotted at 12:00 is the prediction that was actually issued 6h, 12h, or 24h <em>earlier</em> for 12:00. The shaded ribbon is the 90% Adaptive Conformal (ACI/CQR) uncertainty band.
+        </p>
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="card p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2">
+            <label for="eventSelect" class="text-xs font-semibold text-slate-600">Test Storm:</label>
+            <select id="eventSelect" class="text-xs font-medium bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800"></select>
+          </div>
+          <div class="flex items-center gap-1.5" id="replayHorizonBtns">
+            <button data-h="6" class="pill-btn active px-3 py-1.5 rounded-lg border text-xs font-semibold transition">+6h Hybrid</button>
+            <button data-h="12" class="pill-btn px-3 py-1.5 rounded-lg border text-xs font-semibold transition">+12h TreeStack</button>
+            <button data-h="24" id="btnReplay24" class="pill-btn px-3 py-1.5 rounded-lg border text-xs font-semibold transition">+24h QPF</button>
+          <button id="exportReplayCsvBtn" class="ml-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold transition"><i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV</button>
+          </div>
+        </div>
+        <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+          <input id="toggleBandChk" type="checkbox" checked class="rounded text-sky-600" />
+          Show 90% Conformal Band
+        </label>
+      </div>
+
+      <!-- Event Metrics Chips -->
+      <div id="eventReplayMetricsBadges" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <!-- Main Hydrograph -->
+      <div class="card p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Guerneville Stage Hydrograph (Observed vs. Target-Aligned Forecast)</h3>
+            <p class="text-xs text-slate-500">Dashed lines mark official RIOC1 Action (31 ft) and Flood (34 ft) stages.</p>
+          </div>
+        </div>
+        <div class="relative h-80">
+          <canvas id="replayHydrographChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Lower 2-Column Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="card p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-slate-900">Upstream Gauges &amp; 6-Hour Basin Rain</h3>
+          <p class="text-xs text-slate-500 mb-3">Watch upstream Healdsburg and Hopland crest before Guerneville rises.</p>
+          <div class="relative h-72">
+            <canvas id="replayUpstreamRainChart"></canvas>
+          </div>
+        </div>
+        <div class="card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3 gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Feature Attribution (Permutation Importance)</h3>
+              <p class="text-xs text-slate-500">Which inputs drive accuracy at each horizon.</p>
+            </div>
+            <div class="inline-flex gap-1" id="fiHorizonBtns">
+              <button data-fi="6h" class="pill-btn active px-2.5 py-1 rounded-md border text-xs font-semibold">+6h</button>
+              <button data-fi="12h" class="pill-btn px-2.5 py-1 rounded-md border text-xs font-semibold">+12h</button>
+            </div>
+          </div>
+          <div class="relative h-72">
+            <canvas id="featureAttributionChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: WAVE PHYSICS & LAG ANALYSIS                        -->
+    <!-- ========================================================= -->
+    <section id="tab-hydrology" class="tab-panel space-y-5">
+      <!-- 1. Multi-Agency Dataset & Data Hygiene -->
+      <div class="card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">1. Multi-Agency Hydrological Database &amp; River Parameters</h2>
+            <p class="text-xs text-slate-500">8.8 years of verified public-agency telemetry (WY2018–WY2027) with SHA-256 provenance checks and strict chronological purge gaps.</p>
+          </div>
+          <span class="font-mono-num text-[11px] px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-semibold">Zero Leakage · 0.00e+00 ft</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between"><span class="font-bold text-slate-900">USGS NWIS</span><span class="font-mono-num text-[10px] px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">15-min IV</span></div>
+            <p class="text-slate-600 leading-relaxed">Target gauge <strong>11467000</strong> (Hacienda Bridge, 1,338 mi²) + 3 active upstream mainstem gauges (Calpella, Hopland, Healdsburg). Provides <strong>river stage (ft)</strong> &amp; <strong>discharge (cfs)</strong>.</p>
+            <div class="font-mono-num text-[10px] text-amber-700">Dry Creek (11465200) quarantined (46.6% missing)</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between"><span class="font-bold text-slate-900">IEM ASOS</span><span class="font-mono-num text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Hourly Met</span></div>
+            <p class="text-slate-600 leading-relaxed">Santa Rosa (<strong>STS</strong>) &amp; Ukiah (<strong>UKI</strong>) airport weather stations supplying verified observed hourly precipitation used for 3h/6h rain sums and the <strong>14-day Antecedent Precipitation Index (API)</strong>.</p>
+            <div class="font-mono-num text-[10px] text-slate-500">Captures soil saturation before storms</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between"><span class="font-bold text-slate-900">NOAA / CNRFC</span><span class="font-mono-num text-[10px] px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">6h QPF + RVF</span></div>
+            <p class="text-slate-600 leading-relaxed">California-Nevada River Forecast Center <strong>6-hour basin QPF</strong> (forecast rainfall) and official <strong>RIOC1</strong> deterministic stage guidance used for +24h forecasting and the causal agency blend.</p>
+            <div class="font-mono-num text-[10px] text-indigo-700">Causal issue-time alignment (no future QPF)</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between"><span class="font-bold text-slate-900">Feature Hygiene</span><span class="font-mono-num text-[10px] px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">336h Window</span></div>
+            <p class="text-slate-600 leading-relaxed">Only past observations enter features: Guerneville stage lags &amp; rate-of-rise (<span class="font-mono-num">dh_1h..6h</span>), upstream wave deltas (<span class="font-mono-num">hea_dh, hea_dq</span>), Muskingum routed stage, and 14-day API.</p>
+            <div class="font-mono-num text-[10px] text-emerald-700">9/9 raw files SHA-256 verified</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. How TreeSHAP Came Into the Picture -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 card p-4 sm:p-5 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold uppercase">Explainability · TreeSHAP</div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">2. How TreeSHAP Shaped Our Features &amp; Physics</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Instead of treating gradient-boosted trees as a black box, we ran <strong>TreeSHAP</strong> across horizons to audit <em>why</em> the model moves river stage up or down during floods:
+            </p>
+            <ul class="space-y-2 text-xs text-slate-600 list-disc pl-4">
+              <li><strong>At +6h:</strong> TreeSHAP confirmed local river momentum (<span class="font-mono-num">gue_dh_1h</span>, <span class="font-mono-num">gue_dh_2h</span>) and arriving Healdsburg wave rises (<span class="font-mono-num">hea_dh_6h</span>) + Muskingum routing (<span class="font-mono-num">phys_dh</span>) dominate the forecast.</li>
+              <li><strong>At +12h:</strong> TreeSHAP revealed a clear physical handoff—local momentum drops by more than half while <strong>basin rainfall (<span class="font-mono-num">rain_sum_3h</span>)</strong> and upstream discharge (<span class="font-mono-num">hea_dh_1h/6h</span>) surge to top importance.</li>
+              <li><strong>Audit Value:</strong> TreeSHAP proved no spurious calendar/leakage feature drives flood peaks and guided us to promote <strong>CNRFC QPF</strong> specifically at +24h.</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-[11px]">
+            <span class="text-slate-500">View Horizon Attribution:</span>
+            <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
+              <button data-shap-h="6h" class="shap-h-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-sky-600 text-white transition">+6h Drivers</button>
+              <button data-shap-h="12h" class="shap-h-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 transition">+12h Drivers</button>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Top Feature Attribution by Horizon</h3>
+              <p id="shapChartSub" class="text-xs text-slate-500">Live weights from PLATFORM_DATA.validation.feature_importance_by_horizon (+6h).</p>
+            </div>
+            <span id="shapChartBadge" class="font-mono-num text-[11px] px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">+6h Horizon</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="dbShapChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Physics-Informed Modeling, Horizon Selection & CNRFC QPF -->
+      <div class="card p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">3. Physics-Informed Routing, Horizon Selection &amp; CNRFC QPF</h2>
+          <p class="text-xs text-slate-500">Why we pair a physical Muskingum wave equation with horizon-selective residual models and official NOAA precipitation forecasts.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-sky-700">Physics-Informed Prior</div>
+            <div class="font-semibold text-slate-900">Muskingum + Isotonic R(Q)</div>
+            <p class="text-slate-600 leading-relaxed">Routes upstream discharge downstream using volume-conserving coefficients (<strong>K = 16h, x = 0.0</strong>) and maps flow to stage via a monotonic train-only rating curve. ML only learns the <em>residual</em> error—keeping flood forecasts physically bounded.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-emerald-700">Short Range (+1h / +3h / +6h)</div>
+            <div class="font-semibold text-slate-900">HeteroStackRegressor</div>
+            <p class="text-slate-600 leading-relaxed">Combines <strong>HistGBDT + ExtraTrees + Ridge + MLP</strong> (uniform blend). At 1–6 hours, the flood wave is already in the river channel, so combining smooth linear/MLP physics tracking with tree non-linearity minimizes peak error (<strong>0.31 ft</strong> flood RMSE at +6h).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-amber-700">Medium Range (+12h)</div>
+            <div class="font-semibold text-slate-900">FixedTreeStack + RIOC1 Blend</div>
+            <p class="text-slate-600 leading-relaxed">Uses <strong>0.50 HistGBDT + 0.25 ExtraTrees + 0.25 XGBoost</strong> matched to the ~10h Healdsburg travel lag. Blending causally with official <strong>CNRFC RIOC1</strong> cuts +12h flood RMSE by <strong>44.0%</strong> (<em>p = 0.033</em>).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-indigo-700">Next-Day (+24h) · CNRFC QPF</div>
+            <div class="font-semibold text-slate-900">QPF-Promoted HistGBDT</div>
+            <p class="text-slate-600 leading-relaxed">At 24 hours, water that will reach Guerneville hasn't fallen as rain yet. Adding causal <strong>CNRFC 6h/24h QPF</strong> cuts +24h flood RMSE from <strong>4.47 ft &rarr; 2.61 ft</strong>—proving forecast rainfall is essential beyond 12 hours.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-start gap-3 px-4 py-3 rounded-xl bg-sky-50/80 border border-sky-200 text-xs sm:text-sm text-sky-950">
+        <i data-lucide="info" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
+        <p>
+          <strong>Why upstream gauges give lead time:</strong> Flood waves physically travel downstream from Hopland to Healdsburg to Guerneville. Cross-correlating shifted gauge hydrographs measures exact travel time and flood-wave speed (celerity).
+        </p>
+      </div>
+
+      <!-- Cascade Visual Strip -->
+      <div class="card p-4 sm:p-5">
+        <h3 class="text-sm font-bold text-slate-900 mb-3">Russian River Mainstem Cascade</h3>
+        <div id="cascadeStrip" class="grid grid-cols-1 md:grid-cols-4 gap-3"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 card p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-slate-900">0–24 Hour Cross-Correlation Profiles</h3>
+          <p class="text-xs text-slate-500 mb-3">Peak of each curve shows the dominant flood-wave travel lag between stations.</p>
+          <div class="relative h-80">
+            <canvas id="lagCorrelationChart"></canvas>
+          </div>
+        </div>
+        <div class="lg:col-span-5 card overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-slate-200">
+            <h3 class="text-sm font-bold text-slate-900">Measured Travel Time &amp; Wave Celerity</h3>
+            <p class="text-xs text-slate-500">Derived from 8+ years of hourly USGS telemetry.</p>
+          </div>
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-500 uppercase text-[11px]">
+                <tr>
+                  <th class="px-4 py-2.5">Reach</th>
+                  <th class="px-4 py-2.5 text-right">Lag (h)</th>
+                  <th class="px-4 py-2.5 text-right">Dist (km)</th>
+                  <th class="px-4 py-2.5 text-right">Celerity</th>
+                  <th class="px-4 py-2.5 text-right">Peak r</th>
+                </tr>
+              </thead>
+              <tbody id="lagTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: BENCHMARKS, NWS BLEND & ABLATIONS                  -->
+    <!-- ========================================================= -->
+    <section id="tab-benchmarks" class="tab-panel space-y-5">
+      <!-- Plain-English Performance Overview for Non-Technical Readers -->
+      <div class="card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">How Accurate Is HydroAudit-Hybrid? (Plain-English Guide)</h2>
+            <p class="text-xs text-slate-500">What the numbers actually mean in real feet and inches during major Russian River floods (tested on unseen 2024–2026 storms).</p>
+          </div>
+          <span class="font-mono-num text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">Held-Out Test Storms</span>
+        </div>
+        <div id="plainPerfCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+      </div>
+      <div class="flex items-start gap-3 px-4 py-3 rounded-xl bg-sky-50/80 border border-sky-200 text-xs sm:text-sm text-sky-950">
+        <i data-lucide="info" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
+        <p>
+          <strong>Proving the Hybrid Advantage:</strong> Compare Persistence, standalone ML, Physical Muskingum routing, and HydroAudit-Hybrid across all 5 horizons (+1h to +24h), plus the 1,015-cycle official CNRFC <span class="font-mono-num">RIOC1</span> head-to-head blend and controlled feature ablations.
+        </p>
+      </div>
+
+      <!-- Regime & Horizon Controls -->
+      <div class="card p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5" id="benchRegimeBtns">
+          <button data-reg="Flood_Stages_ge_29ft" class="pill-btn active px-3 py-1.5 rounded-lg border text-xs font-semibold transition">Flood Regime (&ge;29 ft)</button>
+          <button data-reg="Overall" class="pill-btn px-3 py-1.5 rounded-lg border text-xs font-semibold transition">All Test Hours</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5" id="ablationHorizonBtns">
+          <span class="text-xs font-semibold text-slate-500 mr-1">Ablation Horizon:</span>
+          <button data-ah="h_6h" class="pill-btn active px-2.5 py-1 rounded-md border text-xs font-semibold">+6h</button>
+          <button data-ah="h_12h" class="pill-btn px-2.5 py-1 rounded-md border text-xs font-semibold">+12h</button>
+          <button data-ah="h_24h" class="pill-btn px-2.5 py-1 rounded-md border text-xs font-semibold">+24h</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="card p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-slate-900">Multi-Horizon RMSE Comparison (Lower is Better)</h3>
+          <p class="text-xs text-slate-500 mb-3">HydroAudit-Hybrid vs. Persistence, HistGBDT, and Physical Muskingum.</p>
+          <div class="relative h-72">
+            <canvas id="modelBenchmarkChart"></canvas>
+          </div>
+        </div>
+        <div class="card p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-slate-900">Controlled Feature Ablation Ladder (M1 &rarr; M5b)</h3>
+          <p class="text-xs text-slate-500 mb-3">Step-by-step RMSE drop as rainfall, upstream gauges, and physics routing are added.</p>
+          <div class="relative h-72">
+            <canvas id="ablationChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Multi-Horizon Table -->
+      <div class="card overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200">
+          <h3 class="text-sm font-bold text-slate-900">Full Model Metrics Table (Out-of-Sample Test Set)</h3>
+          <p class="text-xs text-slate-500">RMSE (ft), Persistence Skill Score (PSS), Kling-Gupta Efficiency (KGE), and 90% Conformal Coverage.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-[11px]">
+              <tr>
+                <th class="px-4 py-2.5">Horizon</th>
+                <th class="px-4 py-2.5">Model</th>
+                <th class="px-4 py-2.5 text-right">All RMSE (ft)</th>
+                <th class="px-4 py-2.5 text-right">Flood &ge;29ft RMSE</th>
+                <th class="px-4 py-2.5 text-right">Flood PSS Skill</th>
+                <th class="px-4 py-2.5 text-right">Overall KGE</th>
+                <th class="px-4 py-2.5 text-right">90% Cov (All / Flood)</th>
+              </tr>
+            </thead>
+            <tbody id="modelComparisonTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- NWS Head-to-Head & Causal Blend Card (shown when nws_blend is available) -->
+      <div id="nwsBlendCard" class="card overflow-hidden hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Official CNRFC RIOC1 Head-to-Head &amp; Causal Blend</h3>
+            <p class="text-xs text-slate-500">Expanding-window convex blend combining HydroAudit-Hybrid with official NWS/CNRFC forecasts.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">Zero Future Leakage</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-[11px]">
+              <tr>
+                <th class="px-4 py-2.5">Horizon</th>
+                <th class="px-4 py-2.5 text-right">Cycles</th>
+                <th class="px-4 py-2.5 text-right">Hybrid Weight</th>
+                <th class="px-4 py-2.5 text-right">Hybrid RMSE (&ge;29ft)</th>
+                <th class="px-4 py-2.5 text-right">CNRFC NWS (&ge;29ft)</th>
+                <th class="px-4 py-2.5 text-right">Causal Blend (&ge;29ft)</th>
+              </tr>
+            </thead>
+            <tbody id="nwsBlendTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: SCIENTIFIC AUDIT (GATES 1-12)                      -->
+    <!-- ========================================================= -->
+    <section id="tab-audit" class="tab-panel space-y-5">
+      <!-- Scorecard & Post-Audit Operational Gate (Moved out of global header) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 card p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Model Release Scorecard</h2>
+            <span id="auditScorePill" class="font-mono-num text-xs px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-bold">-- / 100</span>
+          </div>
+          <p class="text-xs text-slate-500">Composite engineering yardstick (<span class="font-mono-num">0.70·Point + 0.15·Calibration + 0.15·Audit Gates</span>) used strictly for release gating—kept out of the public Forecast view.</p>
+          <div id="auditScoreBreakdown" class="grid grid-cols-3 gap-2.5 pt-1 text-center"></div>
+          <div id="modelVersionSyncRow" class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span class="text-slate-500">Model Version (<span class="font-mono-num">/health</span> vs Dashboard):</span>
+            <span id="modelVersionSyncBadge" class="font-mono-num px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-semibold">Locked · 809161e5e77b9ce7</span>
+          </div>
+        </div>
+        <div class="lg:col-span-7 card p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">What Happens After the Audit Passes?</h2>
+            <span id="auditReleaseStatus" class="font-mono-num text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">RELEASE APPROVED (0 FAIL)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="font-mono-num text-[10px] font-bold text-sky-700">STEP 1 · LOCK</div>
+              <div class="font-semibold text-slate-900">Artifact Freeze</div>
+              <p class="text-[11px] text-slate-500">Freezes verified <span class="font-mono-num">models/*.joblib</span> &amp; conformal quantiles only if 0 gates fail and 77/77 tests pass.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="font-mono-num text-[10px] font-bold text-emerald-700">STEP 2 · SERVE</div>
+              <div class="font-semibold text-slate-900">FastAPI Unlock</div>
+              <p class="text-[11px] text-slate-500">Loads locked artifacts into <span class="font-mono-num">/forecast/issue</span>, <span class="font-mono-num">/shadow/latest</span>, and <span class="font-mono-num">/audit/status</span> with OOD guards.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="font-mono-num text-[10px] font-bold text-amber-700">STEP 3 · MONITOR</div>
+              <div class="font-semibold text-slate-900">Hourly Shadow Log</div>
+              <p class="text-[11px] text-slate-500">Runs <span class="font-mono-num">HydroAuditShadowHourly</span> every hour, tracking PSI drift &amp; online ACI coverage.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="font-mono-num text-[10px] font-bold text-indigo-700">STEP 4 · PUBLISH</div>
+              <div class="font-semibold text-slate-900">Dashboard Sync</div>
+              <p class="text-[11px] text-slate-500">Publishes live forecasts, GIS impacts, and alerts to the public Forecast tab.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Step 2: Immutable Forecast Revision History & Data Lineage Explorer -->
+      <div id="forecastRevisionCard" class="card overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Immutable Forecast Revision History &amp; Data Lineage</h3>
+            <p class="text-xs text-slate-500">Live append-only audit trail from <span class="font-mono-num">logs/shadow_forecasts.csv</span> (<span class="font-mono-num">/shadow/latest</span>). Click any cycle to trace its exact lineage.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="revCountBadge" class="font-mono-num text-[11px] px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-semibold">-- cycles</span>
+            <button id="revRefreshBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition">Refresh</button>
+            <button id="revExportCsvBtn" disabled class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 disabled:opacity-40 text-white text-xs font-semibold transition">Export Revisions CSV</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 divide-y xl:divide-y-0 xl:divide-x divide-slate-200">
+          <!-- Left: Revision Table -->
+          <div class="xl:col-span-8 overflow-x-auto max-h-80 overflow-y-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider sticky top-0 z-10">
+                <tr class="border-b border-slate-200">
+                  <th class="py-2.5 px-3.5 font-semibold">Issued (UTC)</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Obs (ft)</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">+6h (Δ)</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">+12h (Δ)</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">+24h</th>
+                  <th class="py-2.5 px-3 font-semibold">Mode / OOD</th>
+                </tr>
+              </thead>
+              <tbody id="revTableBody" class="divide-y divide-slate-200">
+                <tr><td colspan="6" class="py-6 px-4 text-center text-slate-500">Checking live <span class="font-mono-num">/shadow/latest</span> revision log...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Right: Click-to-Inspect Data Lineage Trace -->
+          <div class="xl:col-span-4 p-4 bg-slate-50/60 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Forecast Lineage Trace</span>
+              <span id="lineageCycleId" class="font-mono-num text-[10px] px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Select a row</span>
+            </div>
+            <div id="lineageTraceBox" class="space-y-2 text-xs text-slate-600">
+              <p class="text-[11px] text-slate-500">Click any logged forecast row on the left to inspect its model version, inference mode, input snapshot, 90% conformal bounds, and OOD status.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: System Health & Data Quality Monitor -->
+      <div id="systemHealthCard" class="card overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">System Health &amp; Gauge Data Quality Monitor</h3>
+            <p class="text-xs text-slate-500">Live telemetry freshness, FastAPI service status (<span class="font-mono-num">/health</span> &amp; <span class="font-mono-num">/monitoring/alerts</span>), and per-gauge data quality scores.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="sysHealthOverallBadge" class="font-mono-num text-[11px] px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-semibold">Checking...</span>
+            <button id="sysHealthRefreshBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition">Refresh</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 4 Live Operational Health Tiles -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">FastAPI &amp; Model Service</div>
+              <div id="shApiStatus" class="font-mono-num text-sm font-bold text-slate-900">--</div>
+              <div id="shApiMeta" class="text-[11px] text-slate-500">Artifacts &amp; rate limit</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Last Live Telemetry Fetch</div>
+              <div id="shFetchFresh" class="font-mono-num text-sm font-bold text-slate-900">--</div>
+              <div id="shFetchTs" class="font-mono-num text-[11px] text-slate-500">USGS / IEM / CNRFC shadow log</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Shadow Runner &amp; OOD</div>
+              <div id="shShadowMode" class="font-mono-num text-sm font-bold text-slate-900">--</div>
+              <div id="shShadowMeta" class="text-[11px] text-slate-500">Hourly Task Scheduler cycles</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Drift &amp; Service Alerts</div>
+              <div id="shAlertsVal" class="font-mono-num text-sm font-bold text-slate-900">--</div>
+              <div id="shAlertsMeta" class="text-[11px] text-slate-500">From /monitoring/alerts</div>
+            </div>
+          </div>
+
+          <!-- 6-Gauge Data Quality Scoreboard -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Gauge Data Quality &amp; Quarantine Diagnostics (6 USGS Sites)</h4>
+              <span class="font-mono-num text-[11px] text-slate-500">Completeness · Freshness · Gate 4 Status</span>
+            </div>
+            <div id="dqGaugeGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="text-xs text-slate-600 space-y-1">
+          <div class="font-bold text-slate-900">Research Transparency &amp; Exportable Verification Artifacts</div>
+          <div>
+            Hover terms:
+            <span class="sci-tip font-semibold" title="Adaptive Conformal Inference + Conformalized Quantile Regression: distribution-free 90% prediction intervals that adapt online under storm shift.">ACI-CQR</span> ·
+            <span class="sci-tip font-semibold" title="Volume-conserving discrete channel routing prior (c1+c2+c3=1, c>=0) paired with a monotonic isotonic rating curve.">Muskingum</span> ·
+            <span class="sci-tip font-semibold" title="California-Nevada River Forecast Center official point for USGS 11467000 Hacienda Bridge (31 ft Action, 34 ft Minor Flood).">RIOC1</span> ·
+            <span class="sci-tip font-semibold" title="Kling-Gupta Efficiency: hydrological score combining correlation, bias, and variability (1.0 is optimal).">KGE</span> ·
+            <span class="sci-tip font-semibold" title="Persistence Skill Score: fractional RMSE reduction relative to naive no-change persistence.">PSS</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="exportAuditJsonBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition">
+            <i data-lucide="file-json" class="w-3.5 h-3.5"></i> Export Audit JSON
+          </button>
+          <button id="exportMetricsCsvBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-semibold transition">
+            <i data-lucide="table" class="w-3.5 h-3.5"></i> Export Metrics CSV
+          </button>
+        </div>
+      </div>
+      <div class="flex items-start gap-3 px-4 py-3 rounded-xl bg-sky-50/80 border border-sky-200 text-xs sm:text-sm text-sky-950">
+        <i data-lucide="info" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
+        <p>
+          <strong>Executable Scientific Verification:</strong> Every pipeline run executes 12 automated audit gates checking SHA-256 data provenance, zero future-leakage perturbation, deterministic reproducibility, conformal calibration, and regression guards.
+        </p>
+      </div>
+
+      <div class="card p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div id="auditSummaryBadges" class="flex flex-wrap items-center gap-2"></div>
+        <div class="flex items-center gap-1.5" id="gateFilterBtns">
+          <button data-gf="ALL" class="pill-btn active px-3 py-1 rounded-lg border text-xs font-semibold">All</button>
+          <button data-gf="PASS" class="pill-btn px-3 py-1 rounded-lg border text-xs font-semibold">PASS</button>
+          <button data-gf="WARN" class="pill-btn px-3 py-1 rounded-lg border text-xs font-semibold">WARN</button>
+          <button data-gf="FAIL" class="pill-btn px-3 py-1 rounded-lg border text-xs font-semibold">FAIL</button>
+        </div>
+      </div>
+
+      <div id="gatesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Automated Pytest Verification Suite -->
+      <div class="card overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Automated Pytest Verification Suite (<span class="font-mono-num">tests/</span>)</h3>
+            <p class="text-xs text-slate-500">Full unit &amp; integration test breakdown verified across 14 modules (<span class="font-mono-num">reports/pytest_junit.xml</span>).</p>
+          </div>
+          <span id="auditTestSuiteBadge" class="font-mono-num text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">-- / -- PASSED</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table id="auditTestSuiteTable" class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[10px] tracking-wider">
+                <th class="py-2.5 px-4 font-semibold">Test Suite</th>
+                <th class="py-2.5 px-4 font-semibold text-center">Tests</th>
+                <th class="py-2.5 px-4 font-semibold text-center">Status</th>
+                <th class="py-2.5 px-4 font-semibold">What It Verifies</th>
+              </tr>
+            </thead>
+            <tbody id="auditTestSuiteBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- TAB 7: ALERTS & EARLY-WARNING CENTER                      -->
+    <!-- ========================================================= -->
+    <section id="tab-alerts" class="tab-panel space-y-5">
+      <div class="flex items-start gap-3 px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-800">
+        <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+        <p>
+          <strong>Operational Early-Warning Center (RIOC1 Thresholds):</strong> Monitors live shadow telemetry and verified test-storm crossings against official CNRFC <span class="font-mono-num font-semibold">RIOC1</span> Action (31.0 ft) and Minor Flood (34.0 ft) stages. <em>Research decision-support tool—public evacuation orders are issued exclusively by official NWS / Sonoma County authorities.</em>
+        </p>
+      </div>
+
+      <!-- Severity Legend Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="card p-3.5 border-emerald-200">
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span class="text-xs font-bold text-slate-900">NORMAL</span></div>
+          <div class="font-mono-num text-xs text-slate-500 mt-1">&lt; 29.0 ft · Baseflow / Routine</div>
+        </div>
+        <div class="card p-3.5 border-sky-200">
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span><span class="text-xs font-bold text-slate-900">ADVISORY (HIGH WATER)</span></div>
+          <div class="font-mono-num text-xs text-slate-500 mt-1">29.0 – 30.9 ft · Rising Limb Watch</div>
+        </div>
+        <div class="card p-3.5 border-amber-200">
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><span class="text-xs font-bold text-slate-900">WARNING (ACTION)</span></div>
+          <div class="font-mono-num text-xs text-slate-500 mt-1">31.0 – 33.9 ft · Official RIOC1 Action</div>
+        </div>
+        <div class="card p-3.5 border-rose-200">
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span><span class="text-xs font-bold text-slate-900">CRITICAL (FLOOD)</span></div>
+          <div class="font-mono-num text-xs text-slate-500 mt-1">&ge; 34.0 ft · Official RIOC1 Minor Flood</div>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Alert Status -->
+      <div class="card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Live Station Alert Status (USGS 11467000 / CNRFC RIOC1)</h2>
+            <p class="text-xs text-slate-500">Synced with <span class="font-mono-num">/shadow/latest</span> and <span class="font-mono-num">/monitoring/alerts</span> when FastAPI is running.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="alertsRefreshBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition">Refresh Live Status</button>
+            <button id="sitrepOpenBtn2" type="button" class="sitrep-open-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-semibold transition"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Daily Situation Report</button>
+          </div>
+        </div>
+        <div id="liveAlertPanel" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+          Checking live shadow telemetry...
+        </div>
+      </div>
+
+      <!-- Verified Out-of-Sample Storm Early-Warning Event Log -->
+      <div class="card overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Verified Out-of-Sample Storm Early-Warning Alerts (WY2025–WY2027)</h3>
+            <p class="text-xs text-slate-500">Audited threshold crossings using +12h 90% Mondrian ACI-CQR upper bounds across all three held-out storms.</p>
+          </div>
+          <span id="alertsEpisodeCount" class="font-mono-num text-xs text-slate-500">--</span>
+        </div>
+        <div id="stormAlertsFeed" class="divide-y divide-slate-200"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: TERMINOLOGIES & GLOSSARY ==================== -->
+    <section id="tab-terminology" class="tab-panel space-y-5">
+      <div class="card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">HydroAudit-Hybrid Terminologies &amp; Technical Glossary</h2>
+            <p class="text-xs text-slate-500">Plain-English and mathematical definitions for every hydrology, machine learning, conformal UQ, and operational term used across this platform.</p>
+          </div>
+          <span id="termCountBadge" class="font-mono-num text-xs px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 self-start md:self-auto">-- terms</span>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="termSearchInput" type="text" placeholder="Filter by term, acronym, or keyword (e.g., ACI-CQR, Muskingum, RIOC1)..." class="w-full pl-9 pr-8 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <button id="termClearBtn" type="button" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold px-1">&times;</button>
+          </div>
+          <div id="termCategoryPills" class="flex flex-wrap gap-1.5">
+            <button data-term-cat="All" class="term-cat-btn px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition active">All</button>
+            <button data-term-cat="Hydrology" class="term-cat-btn px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition">Hydrology &amp; Physics</button>
+            <button data-term-cat="Models" class="term-cat-btn px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition">ML &amp; Models</button>
+            <button data-term-cat="UQ" class="term-cat-btn px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition">Uncertainty (UQ)</button>
+            <button data-term-cat="Metrics" class="term-cat-btn px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition">Metrics &amp; Audit</button>
+            <button data-term-cat="Ops" class="term-cat-btn px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition">Operations &amp; Feeds</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="terminologyGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB: HOW THE FLOOD FORECAST ENGINE WORKS ==================== -->
+    <section id="tab-engine" class="tab-panel space-y-5">
+      <!-- Hero Overview -->
+      <div class="card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">How the HydroAudit-Hybrid Flood Forecast Engine Works</h2>
+            <p class="text-xs text-slate-500">From live upstream river gauges to calibrated 1–24 hour stage forecasts—combining channel physics, horizon-selective ML, conformal uncertainty, and automated audit gates.</p>
+          </div>
+          <span class="font-mono-num text-[11px] px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-semibold">5-Stage Causal Engine</span>
+        </div>
+
+        <!-- 5-Stage Visual Pipeline Flow -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 pt-1 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-sky-200 space-y-1.5">
+            <div class="font-mono-num text-[10px] font-bold text-sky-700 uppercase">Stage 1 · Ingestion</div>
+            <div class="font-bold text-slate-900">Zero-Leakage Feeds</div>
+            <p class="text-[11px] text-slate-600 leading-relaxed">Pulls <strong>USGS 11467000</strong> + 3 upstream gauges, <strong>IEM ASOS</strong> rain, and <strong>CNRFC QPF</strong>. Verifies SHA-256 hashes, quarantines Dry Creek &amp; Laguna, and enforces purged splits.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-indigo-200 space-y-1.5">
+            <div class="font-mono-num text-[10px] font-bold text-indigo-700 uppercase">Stage 2 · Physics</div>
+            <div class="font-bold text-slate-900">Muskingum &amp; Features</div>
+            <p class="text-[11px] text-slate-600 leading-relaxed">Routes upstream water downstream via volume-conserving <strong>Muskingum (K=16h, x=0.0)</strong> + train-only isotonic rating <strong>R(Q)</strong>, then builds stage lags, wave deltas, and 14-day API.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-emerald-200 space-y-1.5">
+            <div class="font-mono-num text-[10px] font-bold text-emerald-700 uppercase">Stage 3 · Models</div>
+            <div class="font-bold text-slate-900">Horizon-Selective ML</div>
+            <p class="text-[11px] text-slate-600 leading-relaxed">Learns only the <em>physics residual</em>: <strong>HeteroStack</strong> (+1/+3/+6h), <strong>FixedTreeStack</strong> (+12h), and <strong>QPF-Promoted HistGBDT</strong> (+24h with forecast rain).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-amber-200 space-y-1.5">
+            <div class="font-mono-num text-[10px] font-bold text-amber-700 uppercase">Stage 4 · UQ &amp; Blend</div>
+            <div class="font-bold text-slate-900">ACI-CQR &amp; RIOC1</div>
+            <p class="text-[11px] text-slate-600 leading-relaxed">Wraps forecasts in <strong>Mondrian ACI-CQR</strong> 90% intervals (4 stage bins, FIFO queue) and applies an expanding causal <strong>CNRFC RIOC1</strong> blend (-44.0% +12h flood RMSE).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-rose-200 space-y-1.5">
+            <div class="font-mono-num text-[10px] font-bold text-rose-700 uppercase">Stage 5 · Live Ops</div>
+            <div class="font-bold text-slate-900">Audit &amp; Serving</div>
+            <p class="text-[11px] text-slate-600 leading-relaxed">Passes <strong>12 audit gates</strong> (11 PASS / 1 WARN) &amp; <strong>77/77 pytest checks</strong>, then serves via FastAPI with online ACI, drift monitoring, and the hourly shadow runner.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- How One Live Hourly Forecast Cycle Executes + Safety & Resilience -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 card p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">What Happens Every Hour During Live Operations?</h3>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-mono-num text-[11px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800 shrink-0">01</span>
+              <div><strong class="text-slate-900">Hourly Wakeup &amp; Telemetry Pull:</strong> <span class="text-slate-600">Windows Task Scheduler (<span class="font-mono-num">HydroAuditShadowHourly</span>) runs <span class="font-mono-num">tools/live_shadow_runner.py</span>, downloading the latest 336 hours of live USGS stage/flow, IEM rainfall, and CNRFC QPF.</span></div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-mono-num text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 shrink-0">02</span>
+              <div><strong class="text-slate-900">Physics Routing + Residual Stacking:</strong> <span class="text-slate-600"><span class="font-mono-num">src/models/inference.py</span> routes the upstream wave with Muskingum, computes causal features, and adds the horizon-specific ML residual prediction for +1h, +3h, +6h, +12h, and +24h.</span></div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-mono-num text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0">03</span>
+              <div><strong class="text-slate-900">Conformal Bands &amp; Threshold Check:</strong> <span class="text-slate-600">Mondrian ACI-CQR computes calibrated lower/upper 90% bounds and evaluates crossings against official RIOC1 Action (31.0 ft) and Minor Flood (34.0 ft) levels.</span></div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-mono-num text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 shrink-0">04</span>
+              <div><strong class="text-slate-900">Log &amp; Live Dashboard Delivery:</strong> <span class="text-slate-600">The cycle appends to <span class="font-mono-num">logs/shadow_forecasts.csv</span>, FastAPI serves it at <span class="font-mono-num">/shadow/latest</span>, and the public Forecast &amp; Alerts tabs update automatically.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 card p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">Built-In Safety &amp; Fail-Safe Mechanisms</h3>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="font-bold text-emerald-700">Automatic Upstream-Outage Fallback</div>
+              <p class="text-slate-600 leading-relaxed">If Healdsburg, Hopland, or Calpella stops reporting during a storm, the engine switches seamlessly to <span class="font-mono-num">fallback_stage_rain_h*.joblib</span> (trained only on local Guerneville stage + rain) instead of crashing.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="font-bold text-amber-700">Stale-Data Abstention &amp; OOD Guard</div>
+              <p class="text-slate-600 leading-relaxed">If input history is shorter than 336 hours, timestamps are unordered, or sensor readings fall outside safe physical bounds, the API abstains or flags <span class="font-mono-num">OOD = True</span> rather than issuing a dangerous guess.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="font-bold text-sky-700">Why Hybrid Beats Pure ML or Pure Physics</div>
+              <p class="text-slate-600 leading-relaxed">Muskingum physics keeps extreme flood extrapolations grounded in conservation of water volume, while ML corrects local tributary inflow and rating-curve non-linearities—achieving <strong>0.31 ft</strong> flood RMSE at +6h.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Step 5: 1-Click Printable Daily Situation Report Modal -->
+  <div id="sitrepModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto flex items-start justify-center">
+    <div id="sitrepModalBox" class="w-full max-w-4xl bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-2xl overflow-hidden my-4">
+      <div class="no-print px-5 py-3.5 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-text" class="w-4 h-4 text-sky-600"></i>
+          <span class="text-sm font-bold text-slate-900">Daily Flood Situation Report (Printable / PDF)</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="sitrepPrintBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / Save as PDF
+          </button>
+          <button id="sitrepDlHtmlBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-semibold transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Download HTML
+          </button>
+          <button id="sitrepCloseBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">&times; Close</button>
+        </div>
+      </div>
+      <div id="sitrepContent" class="p-6 sm:p-8 space-y-5 text-xs text-slate-800 bg-white">
+        Loading report...
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/platform-data.js"></script>
+  <script src="/static/js/api-client.js"></script>
+  <script src="/static/js/app.js"></script>
+
+  <!-- Step 3: Non-Blocking Async Job Progress Bar & Real-Time Flood Threshold Toast -->
+  <div id="asyncJobBar" class="fixed bottom-4 right-4 z-50 hidden w-80 sm:w-96 rounded-xl bg-slate-900 text-white shadow-2xl border border-slate-700 p-3.5 text-xs">
+    <div class="flex items-center justify-between mb-1.5">
+      <span id="asyncJobStage" class="font-semibold text-sky-300">Starting live fetch...</span>
+      <span id="asyncJobPct" class="font-mono-num font-bold text-slate-200">5%</span>
+    </div>
+    <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden mb-1.5">
+      <div id="asyncJobFill" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300" style="width:5%"></div>
+    </div>
+    <div id="asyncJobMsg" class="text-[11px] text-slate-300 truncate">Connecting to USGS / IEM / CNRFC...</div>
+  </div>
+
+  <div id="floodAlertToast" class="fixed top-16 right-4 z-50 hidden max-w-sm rounded-xl shadow-2xl border p-4 text-xs">
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <div id="floodAlertTitle" class="font-bold text-sm mb-1">Flood Threshold Alert</div>
+        <div id="floodAlertBody" class="leading-relaxed"></div>
+      </div>
+      <button id="floodAlertClose" class="opacity-75 hover:opacity-100 font-bold text-sm px-1">&times;</button>
+    </div>
+  </div>
+
+  <script src="/static/js/realtime.js"></script>
+
+  <!-- Step 4: Offline-First Storm Resilience Banner -->
+  <div id="offlineStormBanner" class="fixed bottom-4 left-4 z-50 hidden max-w-md rounded-xl bg-amber-950 text-amber-100 border border-amber-500 shadow-2xl px-4 py-3 text-xs">
+    <div class="font-bold text-amber-300 mb-0.5">Offline Mode — Storm Resilience Active</div>
+    <div id="offlineBannerText">You are offline. Showing the last cached HydroAudit forecast; live SSE updates will resume automatically when reconnected.</div>
+  </div>
+
+  <script src="/static/js/pwa.js"></script>
+</body>
+</html>

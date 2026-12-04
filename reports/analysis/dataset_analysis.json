@@ -1,0 +1,145 @@
+{
+ "lag_analysis": {
+  "hea_to_gue": {
+   "pair": "Healdsburg (11464000) -> Guerneville (11467000)",
+   "river_distance_km_assumed": 32.5,
+   "optimal_lag_hours": 10,
+   "max_cross_correlation_r": 0.9552330081667735,
+   "wave_celerity_m_s": 0.9027777777777778,
+   "lag_profile_0_to_24h": {
+    "0": 0.8950779336275798,
+    "4": 0.9322397705251206,
+    "8": 0.9520726455122278,
+    "10": 0.9552330081667735,
+    "12": 0.9541340030948677,
+    "16": 0.9402859547933232,
+    "20": 0.9130474743275033,
+    "24": 0.8752343090527678
+   },
+   "selection": "hours where Guerneville Q > 2000 cfs; lag 0..30 h",
+   "n_hours": 12605
+  },
+  "hop_to_gue": {
+   "pair": "Hopland (11462500) -> Guerneville (11467000)",
+   "river_distance_km_assumed": 88.0,
+   "optimal_lag_hours": 18,
+   "max_cross_correlation_r": 0.8253060379380188,
+   "wave_celerity_m_s": 1.3580246913580247,
+   "lag_profile_0_to_24h": {
+    "0": 0.6789586472858659,
+    "4": 0.7326450101633126,
+    "8": 0.7768357920697712,
+    "10": 0.7939319338025301,
+    "12": 0.8073441241253334,
+    "16": 0.8229940603976559,
+    "20": 0.8240512958666762,
+    "24": 0.8113575030866006
+   },
+   "selection": "hours where Guerneville Q > 2000 cfs; lag 0..30 h",
+   "n_hours": 12605
+  },
+  "hop_to_hea": {
+   "pair": "Hopland (11462500) -> Healdsburg (11464000)",
+   "river_distance_km_assumed": 55.5,
+   "optimal_lag_hours": 7,
+   "max_cross_correlation_r": 0.8642157190246346,
+   "wave_celerity_m_s": 2.2023809523809526,
+   "lag_profile_0_to_24h": {
+    "0": 0.8045369752542731,
+    "4": 0.8523853612854694,
+    "8": 0.8634180593908025,
+    "10": 0.8551594179865729,
+    "12": 0.839026825171621,
+    "16": 0.7887928877877516,
+    "20": 0.7203887138498295,
+    "24": 0.6391500052633382
+   },
+   "selection": "hours where Healdsburg Q > 2000 cfs; lag 0..30 h",
+   "n_hours": 9243
+  }
+ },
+ "flood_hours_ge_29ft_by_month": {
+  "1": 169,
+  "2": 207,
+  "3": 77,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 0,
+  "10": 0,
+  "11": 53,
+  "12": 0
+ },
+ "n_episodes_ge_29ft_full_record": 10,
+ "episodes_ge_29ft": [
+  {
+   "crest_time": "2019-02-15 08:00:00",
+   "crest_ft": 36.93,
+   "hours": 51
+  },
+  {
+   "crest_time": "2019-02-28 01:00:00",
+   "crest_ft": 47.38,
+   "hours": 81
+  },
+  {
+   "crest_time": "2023-01-10 08:00:00",
+   "crest_ft": 34.02,
+   "hours": 134
+  },
+  {
+   "crest_time": "2023-03-11 06:00:00",
+   "crest_ft": 30.3,
+   "hours": 19
+  },
+  {
+   "crest_time": "2023-03-15 16:00:00",
+   "crest_ft": 32.21,
+   "hours": 31
+  },
+  {
+   "crest_time": "2024-02-06 09:00:00",
+   "crest_ft": 31.03,
+   "hours": 25
+  },
+  {
+   "crest_time": "2024-02-21 06:00:00",
+   "crest_ft": 30.13,
+   "hours": 23
+  },
+  {
+   "crest_time": "2024-11-23 14:00:00",
+   "crest_ft": 37.26,
+   "hours": 53
+  },
+  {
+   "crest_time": "2025-02-05 16:00:00",
+   "crest_ft": 38.74,
+   "hours": 54
+  },
+  {
+   "crest_time": "2026-01-07 00:00:00",
+   "crest_ft": 32.78,
+   "hours": 35
+  }
+ ],
+ "laguna_negative_discharge": {
+  "rows": 214,
+  "median_guerneville_stage_ft_at_those_times": 17.314999999999998,
+  "share_with_guerneville_stage_ge_20ft": 0.3878504672897196
+ },
+ "daily_record": {
+  "first": "1980-01-01",
+  "last": "2026-11-07",
+  "n_days": 17113,
+  "annual_max_daily_cfs_top5": {
+   "1986": 97700.0,
+   "1995": 88700.0,
+   "2006": 82400.0,
+   "1997": 75000.0,
+   "2005": 69000.0
+  }
+ }
+}

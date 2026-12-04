@@ -1,0 +1,118 @@
+{
+  "gauges": {
+    "lake_mendocino_proxy": "hop_q(11462500) - ukia_q(11461000)",
+    "lake_sonoma_dry_creek": "USGS 11465350 (DRIC1)"
+  },
+  "valid_coverage_pct": {
+    "sono_q": 100.0
+  },
+  "causality_max_abs_diff": 0.0,
+  "model_config": "learning_rate=0.0286",
+  "horizons": {
+    "h_6h": {
+      "baseline_uses_qpf": false,
+      "all": {
+        "n": 18425,
+        "rmse_prod": 0.1401,
+        "rmse_with_reservoirs": 0.1342,
+        "change_pct": -4.21,
+        "dm_stat": -1.901,
+        "dm_p_value": 0.0573
+      },
+      "obs_ge15": {
+        "n": 1329,
+        "rmse_prod": 0.3612,
+        "rmse_with_reservoirs": 0.3453,
+        "change_pct": -4.39,
+        "dm_stat": -1.304,
+        "dm_p_value": 0.1923
+      },
+      "obs_ge29": {
+        "n": 142,
+        "rmse_prod": 0.3196,
+        "rmse_with_reservoirs": 0.3828,
+        "change_pct": 19.79,
+        "dm_stat": 2.318,
+        "dm_p_value": 0.0219
+      },
+      "post_storm_recession": {
+        "n": 1003,
+        "rmse_prod": 0.2064,
+        "rmse_with_reservoirs": 0.1928,
+        "change_pct": -6.57,
+        "dm_stat": -1.766,
+        "dm_p_value": 0.0776
+      }
+    },
+    "h_12h": {
+      "baseline_uses_qpf": false,
+      "all": {
+        "n": 18419,
+        "rmse_prod": 0.3642,
+        "rmse_with_reservoirs": 0.3452,
+        "change_pct": -5.21,
+        "dm_stat": -2.635,
+        "dm_p_value": 0.0084
+      },
+      "obs_ge15": {
+        "n": 1329,
+        "rmse_prod": 0.9783,
+        "rmse_with_reservoirs": 0.9262,
+        "change_pct": -5.32,
+        "dm_stat": -1.642,
+        "dm_p_value": 0.1007
+      },
+      "obs_ge29": {
+        "n": 142,
+        "rmse_prod": 0.8513,
+        "rmse_with_reservoirs": 0.8742,
+        "change_pct": 2.68,
+        "dm_stat": 0.274,
+        "dm_p_value": 0.7843
+      },
+      "post_storm_recession": {
+        "n": 975,
+        "rmse_prod": 0.5917,
+        "rmse_with_reservoirs": 0.5635,
+        "change_pct": -4.76,
+        "dm_stat": -1.375,
+        "dm_p_value": 0.1695
+      }
+    },
+    "h_24h": {
+      "baseline_uses_qpf": true,
+      "all": {
+        "n": 18407,
+        "rmse_prod": 0.6939,
+        "rmse_with_reservoirs": 0.69,
+        "change_pct": -0.56,
+        "dm_stat": -0.302,
+        "dm_p_value": 0.7629
+      },
+      "obs_ge15": {
+        "n": 1329,
+        "rmse_prod": 1.9066,
+        "rmse_with_reservoirs": 1.9123,
+        "change_pct": 0.3,
+        "dm_stat": 0.102,
+        "dm_p_value": 0.9187
+      },
+      "obs_ge29": {
+        "n": 142,
+        "rmse_prod": 2.6067,
+        "rmse_with_reservoirs": 2.6299,
+        "change_pct": 0.89,
+        "dm_stat": 0.137,
+        "dm_p_value": 0.8915
+      },
+      "post_storm_recession": {
+        "n": 897,
+        "rmse_prod": 1.1151,
+        "rmse_with_reservoirs": 1.1194,
+        "change_pct": 0.39,
+        "dm_stat": 0.105,
+        "dm_p_value": 0.9168
+      }
+    }
+  }
+}
